@@ -84,6 +84,8 @@
                 <option value="سلاسل تمارين بالحل">سلاسل تمارين بالحل</option>
                 <option value="مواضيع البكالوريا">مواضيع البكالوريا</option>
                 <option value="فروض واختبارات">فروض واختبارات</option>
+                <option value="أدلة وتوجيه جامعي">أدلة وتوجيه جامعي</option>
+                <option value="خطط وتحديات">خطط وتحديات</option>
               </select>
             </div>
             <div>
@@ -212,16 +214,26 @@
 
     function populateStreamSelect() {
       const streamSelect = document.getElementById("f-stream");
-      streamSelect.innerHTML = BAC_STREAMS.map(
-        (s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`
-      ).join("");
+      streamSelect.innerHTML =
+        BAC_STREAMS.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("") +
+        `<option value="all">جميع الشعب (توجيه / خطط)</option>`;
       populateSubjectSelect(streamSelect.value);
     }
 
     function populateSubjectSelect(streamId) {
-      const stream = getStreamById(streamId);
       const subjectSelect = document.getElementById("f-subject");
-      if (!stream || !subjectSelect) return;
+      if (!subjectSelect) return;
+
+      if (streamId === "all") {
+        const generalSubjects = ["توجيه جامعي", "خطط وتحديات", "نصائح عامة"];
+        subjectSelect.innerHTML = generalSubjects
+          .map((sub) => `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`)
+          .join("");
+        return;
+      }
+
+      const stream = getStreamById(streamId);
+      if (!stream) return;
 
       subjectSelect.innerHTML = stream.subjects
         .map((sub) => `<option value="${escapeHtml(sub)}">${escapeHtml(sub)}</option>`)
@@ -248,7 +260,7 @@
         id: generatedId,
         title: title || "عنوان الملف الجديد",
         stream: streamId,
-        streamLabel: stream ? stream.name : streamId,
+        streamLabel: streamId === "all" ? "جميع الشعب" : (stream ? stream.name : streamId),
         subject,
         category,
         year,

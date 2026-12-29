@@ -214,5 +214,77 @@
     "fileSize": "2.1 MB",
     "dateAdded": "2026-12-15",
     "downloadUrl": "https://example.com/files/lang-es-verbs-2027.pdf"
+  },
+  {
+    "id": "ori-mil-01",
+    "title": "الدليل الشامل للتجنيد العسكري 2026/2027: المدارس، الشروط والملف المطلوب",
+    "stream": "all",
+    "streamLabel": "جميع الشعب",
+    "subject": "توجيه جامعي",
+    "category": "أدلة وتوجيه جامعي",
+    "year": "2027",
+    "fileSize": "3.2 MB",
+    "dateAdded": "2026-12-29",
+    "downloadUrl": "https://example.com/files/military-enlistment-guide-2027.pdf"
+  },
+  {
+    "id": "ori-thresholds-2026",
+    "title": "جدول معدلات القبول الدنيا للتخصصات الجامعية والمدارس العليا - دورة 2026",
+    "stream": "all",
+    "streamLabel": "جميع الشعب",
+    "subject": "توجيه جامعي",
+    "category": "أدلة وتوجيه جامعي",
+    "year": "2026",
+    "fileSize": "1.7 MB",
+    "dateAdded": "2026-12-29",
+    "downloadUrl": "https://example.com/files/university-thresholds-2026.pdf"
+  },
+  {
+    "id": "ori-majors-01",
+    "title": "موسوعة تعريف التخصصات الجامعية وآفاقها المهنية في الجزائر",
+    "stream": "all",
+    "streamLabel": "جميع الشعب",
+    "subject": "توجيه جامعي",
+    "category": "أدلة وتوجيه جامعي",
+    "year": "2027",
+    "fileSize": "4.8 MB",
+    "dateAdded": "2026-12-28",
+    "downloadUrl": "https://example.com/files/majors-guide-algeria-2027.pdf"
+  },
+  {
+    "id": "plan-jan-2027",
+    "title": "برنامج المراجعة الشهرية (جانفي - مارس 2027) لجميع الشعب - جاهز للطباعة",
+    "stream": "all",
+    "streamLabel": "جميع الشعب",
+    "subject": "خطط وتحديات",
+    "category": "خطط وتحديات",
+    "year": "2027",
+    "fileSize": "1.3 MB",
+    "dateAdded": "2026-12-29",
+    "downloadUrl": "https://example.com/files/study-plan-jan-mar-2027.pdf"
+  },
+  {
+    "id": "plan-30d-challenge",
+    "title": "جدول تحدي 30 يوماً لإنهاء دروس الفصل الأول والثاني مع متتبع الإنجاز",
+    "stream": "all",
+    "streamLabel": "جميع الشعب",
+    "subject": "خطط وتحديات",
+    "category": "خطط وتحديات",
+    "year": "2027",
+    "fileSize": "1.1 MB",
+    "dateAdded": "2026-12-27",
+    "downloadUrl": "https://example.com/files/30-day-challenge-tracker-2027.pdf"
+  },
+  {
+    "id": "plan-daily-ramadan",
+    "title": "البرنامج اليومي المثالي للمراجعة المكثفة (فترة الدراسة + العطلة)",
+    "stream": "all",
+    "streamLabel": "جميع الشعب",
+    "subject": "خطط وتحديات",
+    "category": "خطط وتحديات",
+    "year": "2027",
+    "fileSize": "0.9 MB",
+    "dateAdded": "2026-12-26",
+    "downloadUrl": "https://example.com/files/daily-schedule-bac-2027.pdf"
   }
 ]

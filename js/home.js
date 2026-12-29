@@ -12,6 +12,7 @@ let allFiles = [];
 let selectedStreamId = null;
 let selectedSubject = "ALL";
 let selectedCategory = "الكل";
+let selectedNewsCategory = "الكل";
 let showAllLatest = false;
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -20,6 +21,12 @@ document.addEventListener("DOMContentLoaded", () => {
   renderStreamsGrid();
   setupSearchHandlers();
   setupDrilldownHandlers();
+  renderNewsSection();
+  renderTopStudents();
+  const tgCta = document.getElementById("community-telegram-cta");
+  if (tgCta && typeof TELEGRAM_COMMUNITY_URL === "string") {
+    tgCta.href = TELEGRAM_COMMUNITY_URL;
+  }
   loadAllFiles();
 });
 
@@ -383,4 +390,108 @@ function setupSearchHandlers() {
       resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
+}
+
+/* ---------------------------------------------------------------------
+   BAC 2027 News Feed (أخبار البكالوريا 2027)
+   --------------------------------------------------------------------- */
+function renderNewsSection() {
+  const tabsEl = document.getElementById("news-filter-tabs");
+  const gridEl = document.getElementById("news-grid");
+  if (!tabsEl || !gridEl || typeof BAC_NEWS_2027 === "undefined") return;
+
+  const categories = ["الكل", "عاجل", "تسجيلات", "مواعيد الامتحانات", "نصائح وزارية"];
+
+  tabsEl.innerHTML = categories
+    .map((cat) => {
+      const isActive = selectedNewsCategory === cat;
+      return `
+        <button
+          type="button"
+          data-news-cat="${escapeHtml(cat)}"
+          class="yd-tab shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer ${isActive ? "active" : ""}"
+        >
+          ${escapeHtml(cat)}
+        </button>
+      `;
+    })
+    .join("");
+
+  tabsEl.querySelectorAll("[data-news-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedNewsCategory = btn.getAttribute("data-news-cat");
+      renderNewsSection();
+    });
+  });
+
+  const filtered = BAC_NEWS_2027.filter((item) => {
+    if (selectedNewsCategory === "الكل") return true;
+    if (selectedNewsCategory === "عاجل") return item.urgent || item.category === "عاجل";
+    return item.category === selectedNewsCategory;
+  });
+
+  gridEl.innerHTML = filtered
+    .map(
+      (item) => `
+        <article class="yd-surface yd-card-hover rounded-2xl p-5 flex flex-col h-full yd-fade-in">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold ${
+              item.urgent
+                ? "bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300"
+                : "yd-accent-soft"
+            }">
+              ${item.urgent ? "عاجل • " : ""}${escapeHtml(item.category)}
+            </span>
+            <span class="text-[11px] font-semibold yd-text-muted">${escapeHtml(item.dateLabel)}</span>
+          </div>
+          <h3 class="text-base font-extrabold leading-relaxed mb-2">${escapeHtml(item.title)}</h3>
+          <p class="text-sm yd-text-muted leading-relaxed flex-1">${escapeHtml(item.summary)}</p>
+          <div class="mt-4 pt-3 border-t yd-border flex items-center justify-between text-xs">
+            <span class="font-bold yd-accent-text">${escapeHtml(item.tag)}</span>
+            <span class="yd-text-muted">بكالوريا 2027</span>
+          </div>
+        </article>
+      `
+    )
+    .join("");
+}
+
+/* ---------------------------------------------------------------------
+   Top Students' Success Stories (تجارب المتفوقين)
+   --------------------------------------------------------------------- */
+function renderTopStudents() {
+  const gridEl = document.getElementById("stories-grid");
+  if (!gridEl || typeof TOP_STUDENTS === "undefined") return;
+
+  gridEl.innerHTML = TOP_STUDENTS.map(
+    (student, idx) => `
+      <article class="yd-surface rounded-2xl p-5 flex flex-col h-full yd-fade-in">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div>
+            <h3 class="text-base font-extrabold">${escapeHtml(student.name)}</h3>
+            <div class="text-xs yd-text-muted mt-0.5">${escapeHtml(student.stream)} • ${escapeHtml(student.wilaya)} (${escapeHtml(student.year)})</div>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 text-sm font-black tabular-nums shrink-0" dir="ltr">
+            ${escapeHtml(student.score)}
+          </div>
+        </div>
+
+        <blockquote class="text-sm yd-text-secondary leading-relaxed mb-4 flex-1 border-r-2 border-blue-600 dark:border-sky-400 pr-3">
+          "${escapeHtml(student.quote)}"
+        </blockquote>
+
+        <details class="group yd-surface-alt rounded-xl p-3">
+          <summary class="text-xs font-extrabold yd-accent-text cursor-pointer list-none flex items-center justify-between">
+            <span>أهم عادات المراجعة والنصائح</span>
+            <svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+            </svg>
+          </summary>
+          <ul class="mt-2.5 space-y-1.5 text-xs yd-text-secondary list-disc pr-4 leading-relaxed">
+            ${student.habits.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+          </ul>
+        </details>
+      </article>
+    `
+  ).join("");
 }

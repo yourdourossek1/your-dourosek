@@ -8,12 +8,27 @@
  */
 const BAC_TARGET_DATE = "2027-06-15T08:00:00+01:00";
 
+/**
+ * رابط مجتمع التلغرام الرسمي (Telegram Community URL)
+ * استبدل الرابط أدناه برابط قناتك أو مجموعتك الحقيقية ليتم تحديثه في كامل الموقع تلقائياً
+ */
+const TELEGRAM_COMMUNITY_URL = "https://t.me/your_dourosek_bac";
+
 const RESOURCE_CATEGORIES = [
   "الكل",
   "ملخصات الدروس",
   "سلاسل تمارين بالحل",
   "مواضيع البكالوريا",
   "فروض واختبارات",
+];
+
+const ALL_ADMIN_CATEGORIES = [
+  "ملخصات الدروس",
+  "سلاسل تمارين بالحل",
+  "مواضيع البكالوريا",
+  "فروض واختبارات",
+  "أدلة وتوجيه جامعي",
+  "خطط وتحديات",
 ];
 
 /**
@@ -280,11 +295,13 @@ function renderSharedLayout(activePage) {
             </a>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-1" aria-label="التنقل الرئيسي">
+            <nav class="hidden lg:flex items-center gap-1" aria-label="التنقل الرئيسي">
               <a href="./index.html" class="${linkClass("home")}">الرئيسية</a>
               <a href="./index.html#streams-section" class="${linkClass("streams")}">الشعب</a>
+              <a href="./orientation.html" class="${linkClass("orientation")}">التوجيه والجامعة</a>
+              <a href="./plans.html" class="${linkClass("plans")}">الخطط والتحديات</a>
+              <a href="./index.html#news-section" class="${linkClass("news")}">أخبار 2027</a>
               <a href="./calculator.html" class="${linkClass("calculator")}">حاسبة المعدل</a>
-              <a href="./index.html#latest-section" class="${linkClass("latest")}">أحدث الملفات</a>
             </nav>
 
             <!-- Theme Toggle & Mobile Menu Button -->
@@ -301,7 +318,7 @@ function renderSharedLayout(activePage) {
               <button
                 type="button"
                 id="mobile-menu-btn"
-                class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl yd-surface"
+                class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl yd-surface"
                 aria-label="فتح القائمة"
                 aria-expanded="false"
               >
@@ -313,12 +330,14 @@ function renderSharedLayout(activePage) {
           </div>
 
           <!-- Mobile Navigation Drawer -->
-          <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t yd-border">
+          <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t yd-border">
             <nav class="flex flex-col gap-1" aria-label="قائمة الجوال">
               <a href="./index.html" class="${linkClass("home")}">الرئيسية</a>
               <a href="./index.html#streams-section" class="${linkClass("streams")}">الشعب</a>
+              <a href="./orientation.html" class="${linkClass("orientation")}">التوجيه والجامعة</a>
+              <a href="./plans.html" class="${linkClass("plans")}">الخطط والتحديات</a>
+              <a href="./index.html#news-section" class="${linkClass("news")}">أخبار 2027</a>
               <a href="./calculator.html" class="${linkClass("calculator")}">حاسبة المعدل</a>
-              <a href="./index.html#latest-section" class="${linkClass("latest")}">أحدث الملفات</a>
             </nav>
           </div>
         </div>
@@ -350,21 +369,21 @@ function renderSharedLayout(activePage) {
             <div>
               <div class="font-extrabold text-xl" dir="ltr">Your Dourosek</div>
               <p class="text-sm yd-text-muted mt-1 max-w-md">
-                منصتك الشاملة لملخصات ومواضيع البكالوريا — موارد مجانية منظمة لجميع الشعب الست لدورة 2027.
+                منصتك الشاملة لملخصات ومواضيع البكالوريا — موارد مجانية منظمة لجميع الشعب الست لدورة 2027 مع التوجيه الجامعي، الخطط والتحديات.
               </p>
             </div>
 
-            <!-- روابط مواقع التواصل الاجتماعي — استبدل الروابط (#) بروابط حساباتك لاحقاً -->
+            <!-- روابط مواقع التواصل الاجتماعي — استبدل الروابط بروابط حساباتك لاحقاً -->
             <div class="flex flex-wrap items-center gap-2.5">
-              <!-- TELEGRAM_URL: ضع رابط قناة التلغرام مكان علامة # -->
+              <!-- TELEGRAM_URL: تم ربطه بثابت TELEGRAM_COMMUNITY_URL أعلى هذا الملف -->
               <a
-                href="#"
+                href="${TELEGRAM_COMMUNITY_URL}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold bg-sky-500 text-white hover:bg-sky-600 transition-colors shadow-sm"
                 aria-label="قناة Telegram"
               >
-                <svg class="w-4 h-4 text-sky-500" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                 <span>Telegram</span>
               </a>
 
@@ -396,7 +415,9 @@ function renderSharedLayout(activePage) {
 
           <div class="mt-8 pt-6 border-t yd-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs yd-text-muted">
             <p>© 2027 <span dir="ltr" class="font-bold">Your Dourosek</span> — جميع الحقوق محفوظة لخدمة تلاميذ البكالوريا بالجزائر.</p>
-            <div class="flex items-center gap-4">
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <a href="./orientation.html" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">التوجيه والجامعة</a>
+              <a href="./plans.html" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">الخطط والتحديات</a>
               <a href="./calculator.html" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">حاسبة المعدل</a>
               <a href="./admin.html" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">إضافة ملف (Admin)</a>
             </div>
@@ -439,6 +460,10 @@ function getCategoryBadgeClass(category) {
       return "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300";
     case "فروض واختبارات":
       return "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300";
+    case "أدلة وتوجيه جامعي":
+      return "bg-cyan-50 text-cyan-700 dark:bg-cyan-500/15 dark:text-cyan-300";
+    case "خطط وتحديات":
+      return "bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300";
     default:
       return "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200";
   }
