@@ -22,6 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupSearchHandlers();
   setupDrilldownHandlers();
   renderNewsSection();
+  loadSyncedNews();
   renderTopStudents();
   const tgCta = document.getElementById("community-telegram-cta");
   if (tgCta && typeof TELEGRAM_COMMUNITY_URL === "string") {
@@ -290,7 +291,7 @@ function renderDrilldownFiles(stream) {
         : `${selectedSubject} — ${selectedCategory}`;
   }
   if (countEl) {
-    countEl.textContent = `${filtered.length} نتيجة`;
+    countEl.textContent = filtered.length > 36 ? `${filtered.length} نتيجة (يُعرض أول 36)` : `${filtered.length} نتيجة`;
   }
 
   if (filtered.length === 0) {
@@ -303,29 +304,37 @@ function renderDrilldownFiles(stream) {
     return;
   }
 
-  grid.innerHTML = filtered.map(createFileCardHtml).join("");
+  grid.innerHTML = filtered.slice(0, 36).map(createFileCardHtml).join("");
 }
 
 /* ---------------------------------------------------------------------
    Latest Added Files Section
    --------------------------------------------------------------------- */
+let latestVisibleCount = 9;
+
 function renderLatestFiles() {
   const grid = document.getElementById("latest-files-grid");
   const toggleBtn = document.getElementById("toggle-all-files-btn");
   if (!grid) return;
 
-  const limit = 9;
-  const visible = showAllLatest ? allFiles : allFiles.slice(0, limit);
+  const visible = allFiles.slice(0, latestVisibleCount);
   grid.innerHTML = visible.map(createFileCardHtml).join("");
 
   if (toggleBtn) {
-    if (allFiles.length > limit) {
+    if (latestVisibleCount < allFiles.length) {
+      const remaining = allFiles.length - latestVisibleCount;
+      const step = Math.min(18, remaining);
       toggleBtn.classList.remove("hidden");
-      toggleBtn.textContent = showAllLatest
-        ? "عرض أحدث الملفات فقط"
-        : `عرض جميع الملفات (${allFiles.length})`;
+      toggleBtn.textContent = `عرض المزيد من الملفات (+${step} من أصل ${remaining} متبقي)`;
       toggleBtn.onclick = () => {
-        showAllLatest = !showAllLatest;
+        latestVisibleCount += 18;
+        renderLatestFiles();
+      };
+    } else if (allFiles.length > 9) {
+      toggleBtn.classList.remove("hidden");
+      toggleBtn.textContent = "عرض أحدث 9 ملفات فقط";
+      toggleBtn.onclick = () => {
+        latestVisibleCount = 9;
         renderLatestFiles();
       };
     } else {
@@ -367,7 +376,9 @@ function setupSearchHandlers() {
     if (resultsCount) {
       resultsCount.textContent =
         matches.length > 0
-          ? `تم العثور على ${matches.length} ملف مطابق لـ "${query.trim()}"`
+          ? matches.length > 36
+            ? `تم العثور على ${matches.length} ملف مطابق لـ "${query.trim()}" (يُعرض أول 36)`
+            : `تم العثور على ${matches.length} ملف مطابق لـ "${query.trim()}"`
           : `لم يتم العثور على نتائج لـ "${query.trim()}"`;
     }
 
@@ -379,7 +390,7 @@ function setupSearchHandlers() {
         </div>
       `;
     } else {
-      resultsGrid.innerHTML = matches.map(createFileCardHtml).join("");
+      resultsGrid.innerHTML = matches.slice(0, 36).map(createFileCardHtml).join("");
     }
   }
 
@@ -408,12 +419,35 @@ function setupSearchHandlers() {
 /* ---------------------------------------------------------------------
    BAC 2027 News Feed (أخبار البكالوريا 2027)
    --------------------------------------------------------------------- */
+let syncedNews = [];
+
+async function loadSyncedNews() {
+  try {
+    const resp = await fetch("./news.json", { cache: "no-store" });
+    if (!resp.ok) return;
+    const data = await resp.json();
+    if (Array.isArray(data) && data.length > 0) {
+      syncedNews = data;
+      renderNewsSection();
+    }
+  } catch (e) {}
+}
+
 function renderNewsSection() {
   const tabsEl = document.getElementById("news-filter-tabs");
   const gridEl = document.getElementById("news-grid");
-  if (!tabsEl || !gridEl || typeof BAC_NEWS_2027 === "undefined") return;
+  if (!tabsEl || !gridEl) return;
 
-  const categories = ["الكل", "عاجل", "تسجيلات", "مواعيد الامتحانات", "نصائح وزارية"];
+  const baseNews = typeof BAC_NEWS_2027 !== "undefined" ? BAC_NEWS_2027 : [];
+  const seenIds = new Set();
+  const combinedNews = [];
+  for (const item of [...syncedNews, ...baseNews]) {
+    if (!item || seenIds.has(item.id)) continue;
+    seenIds.add(item.id);
+    combinedNews.push(item);
+  }
+
+  const categories = ["الكل", "عاجل", "تسجيلات", "مواعيد الامتحانات", "نصائح وزارية", "أخبار رسمية"];
 
   tabsEl.innerHTML = categories
     .map((cat) => {
@@ -437,7 +471,7 @@ function renderNewsSection() {
     });
   });
 
-  const filtered = BAC_NEWS_2027.filter((item) => {
+  const filtered = combinedNews.filter((item) => {
     if (selectedNewsCategory === "الكل") return true;
     if (selectedNewsCategory === "عاجل") return item.urgent || item.category === "عاجل";
     return item.category === selectedNewsCategory;
