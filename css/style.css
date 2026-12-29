@@ -1,0 +1,315 @@
+/* =====================================================================
+   Your Dourosek — Shared Custom Styles (Light & Dark Blue Theme)
+   Works seamlessly alongside Tailwind CSS CDN
+   ===================================================================== */
+
+:root {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --accent-text: #1d4ed8;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 36px -12px rgba(29, 78, 216, 0.14);
+}
+
+html.dark {
+  --bg-page: #0b1120;
+  --bg-surface: #1e293b;
+  --bg-surface-alt: #131c31;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-text: #38bdf8;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px -10px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 20px 44px -14px rgba(2, 6, 23, 0.72);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Cairo", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Cairo", system-ui, -apple-system, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Theme utility classes backed by CSS variables */
+.yd-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.yd-surface-alt {
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.yd-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+.yd-text-secondary {
+  color: var(--text-secondary);
+}
+
+.yd-text-muted {
+  color: var(--text-muted);
+}
+
+.yd-border {
+  border-color: var(--border-color);
+}
+
+.yd-accent-text {
+  color: var(--accent-text);
+}
+
+.yd-accent-bg {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+html.dark .yd-accent-bg {
+  color: #0b1120;
+}
+
+.yd-accent-bg:hover {
+  background-color: var(--accent-hover);
+}
+
+.yd-accent-soft {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* Sticky Navbar */
+.yd-navbar {
+  background-color: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+html.dark .yd-navbar {
+  background-color: rgba(11, 17, 32, 0.88);
+}
+
+/* Hero subtle atmosphere (no harsh grids/gradients) */
+.yd-hero {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(29, 78, 216, 0.08), transparent 45%),
+    radial-gradient(circle at 82% 88%, rgba(14, 165, 233, 0.07), transparent 42%),
+    var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+}
+
+html.dark .yd-hero {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14), transparent 45%),
+    radial-gradient(circle at 82% 88%, rgba(30, 64, 175, 0.22), transparent 46%),
+    #0f172a;
+}
+
+/* Countdown boxes */
+.yd-timer-box {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+html.dark .yd-timer-box {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+/* Form controls */
+.yd-input {
+  width: 100%;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  padding: 0.7rem 1rem;
+  font-family: "Cairo", system-ui, sans-serif;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+
+.yd-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.yd-input::placeholder {
+  color: var(--text-muted);
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Tabs */
+.yd-tab {
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.yd-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.yd-tab.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+html.dark .yd-tab.active {
+  color: #0b1120;
+}
+
+/* Circular Countdown SVG on download.html */
+.yd-ring-track {
+  stroke: var(--border-color);
+}
+
+.yd-ring-progress {
+  stroke: var(--accent);
+  transition: stroke-dashoffset 1s linear;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Ad Slot Placeholder */
+.yd-ad-slot {
+  background-color: var(--bg-surface-alt);
+  border: 1.5px dashed var(--border-color);
+  color: var(--text-muted);
+}
+
+/* Smooth fade-in animation */
+@keyframes ydFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.yd-fade-in {
+  animation: ydFadeIn 0.28s ease-out both;
+}
+
+/* Hide scrollbars cleanly for horizontal tab rows on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Toggle Switch */
+.yd-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 2.75rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.yd-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.yd-switch-slider {
+  position: absolute;
+  inset: 0;
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+html.dark .yd-switch-slider {
+  background-color: #475569;
+}
+
+.yd-switch-slider::before {
+  content: "";
+  position: absolute;
+  height: 1.125rem;
+  width: 1.125rem;
+  right: 0.1875rem;
+  bottom: 0.1875rem;
+  background-color: #ffffff;
+  border-radius: 9999px;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.yd-switch input:checked + .yd-switch-slider {
+  background-color: var(--accent);
+}
+
+.yd-switch input:checked + .yd-switch-slider::before {
+  transform: translateX(-1.25rem);
+}
+
+/* Toast notification */
+.yd-toast {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.yd-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Dourosek — منصتك الشاملة لملخصات ومواضيع البكالوريا 2027</title>
+  <meta name="description" content="منصة Your Dourosek التعليمية لتلاميذ البكالوريا في الجزائر (BAC 2027): ملخصات الدروس، سلاسل تمارين بالحل، مواضيع البكالوريا الرسمية، فروض واختبارات، وحاسبة المعدل الرسمية." />
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    if (localStorage.getItem("yd_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Cairo", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Shared Sticky Navbar -->
+  <div id="site-navbar"></div>
+
+  <main class="flex-1">
+    <!-- Hero Section: Branding, BAC 2027 Live Countdown & Instant Search -->
+    <section class="yd-hero py-10 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-3" dir="ltr">
+          Your <span class="yd-accent-text">Dourosek</span>
+        </h1>
+        <p class="text-base sm:text-xl font-semibold yd-text-secondary max-w-2xl mx-auto mb-8">
+          منصتك الشاملة لملخصات ومواضيع البكالوريا — كل ما تحتاجه للتفوق في دورة 2027 في مكان واحد
+        </p>
+
+        <!-- Live Countdown Timer -->
+        <div class="max-w-xl mx-auto mb-8" aria-label="العد التنازلي لبكالوريا 2027">
+          <div class="text-xs sm:text-sm font-bold yd-accent-text mb-3">
+            الوقت المتبقي لامتحان شهادة البكالوريا 2027 (15 جوان 2027)
+          </div>
+          <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-3">
+            <div class="yd-timer-box rounded-2xl py-3 px-2 sm:py-4">
+              <div id="cd-days" class="text-2xl sm:text-4xl font-black tabular-nums yd-accent-text">--</div>
+              <div class="text-[11px] sm:text-xs font-bold yd-text-muted mt-0.5">يوم</div>
+            </div>
+            <div class="yd-timer-box rounded-2xl py-3 px-2 sm:py-4">
+              <div id="cd-hours" class="text-2xl sm:text-4xl font-black tabular-nums">--</div>
+              <div class="text-[11px] sm:text-xs font-bold yd-text-muted mt-0.5">ساعة</div>
+            </div>
+            <div class="yd-timer-box rounded-2xl py-3 px-2 sm:py-4">
+              <div id="cd-minutes" class="text-2xl sm:text-4xl font-black tabular-nums">--</div>
+              <div class="text-[11px] sm:text-xs font-bold yd-text-muted mt-0.5">دقيقة</div>
+            </div>
+            <div class="yd-timer-box rounded-2xl py-3 px-2 sm:py-4">
+              <div id="cd-seconds" class="text-2xl sm:text-4xl font-black tabular-nums">--</div>
+              <div class="text-[11px] sm:text-xs font-bold yd-text-muted mt-0.5">ثانية</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Live Search Bar -->
+        <div class="max-w-2xl mx-auto">
+          <div class="relative">
+            <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none yd-text-muted">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+              </svg>
+            </div>
+            <input
+              type="search"
+              id="live-search-input"
+              class="yd-input !pr-12 !pl-12 !py-3.5 !rounded-2xl text-sm sm:text-base shadow-sm"
+              placeholder="ابحث عن درس، ملخص، مادة أو شعبة (مثال: الدوال الأسية، فيزياء، فلسفة)..."
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="clear-search-btn"
+              class="hidden absolute inset-y-0 left-3 my-auto w-8 h-8 rounded-lg flex items-center justify-center yd-text-muted hover:text-blue-700 dark:hover:text-sky-300 transition-colors"
+              aria-label="مسح البحث"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs yd-text-muted">
+            <span>بحث سريع:</span>
+            <button type="button" class="quick-search-tag px-2.5 py-1 rounded-lg yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors">رياضيات</button>
+            <button type="button" class="quick-search-tag px-2.5 py-1 rounded-lg yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors">فلسفة</button>
+            <button type="button" class="quick-search-tag px-2.5 py-1 rounded-lg yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors">فيزياء</button>
+            <button type="button" class="quick-search-tag px-2.5 py-1 rounded-lg yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors">علوم طبيعية</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Search Results Section (Shown when typing) -->
+    <section id="search-results-section" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-10">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold">نتائج البحث</h2>
+          <p id="search-results-count" class="text-sm yd-text-muted mt-0.5"></p>
+        </div>
+        <button
+          type="button"
+          id="close-search-results"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold yd-surface hover:border-blue-600 dark:hover:border-sky-400 transition-colors"
+        >
+          إخفاء النتائج
+        </button>
+      </div>
+      <div id="search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- All 6 Algerian BAC Streams Grid -->
+    <section id="streams-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-14 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">الشعب الدراسية</h2>
+          <p class="text-sm sm:text-base yd-text-muted mt-1">اختر شعبتك للوصول إلى المواد، الملخصات، التمارين ومواضيع البكالوريا</p>
+        </div>
+        <a
+          href="./calculator.html"
+          class="inline-flex items-center gap-1.5 text-sm font-bold yd-accent-text hover:underline shrink-0"
+        >
+          <span>احسب معدلك الرسمي</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+          </svg>
+        </a>
+      </div>
+
+      <div id="streams-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Interactive Drill-Down Panel (Subjects & Category Filter Tabs) -->
+    <section id="drilldown-section" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-10 scroll-mt-20">
+      <div class="yd-surface rounded-3xl p-5 sm:p-7 yd-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b yd-border">
+          <div>
+            <div class="text-xs font-bold yd-accent-text mb-1">استعراض الشعبة</div>
+            <h3 id="drilldown-stream-title" class="text-xl sm:text-2xl font-extrabold"></h3>
+            <p id="drilldown-stream-subtitle" class="text-sm yd-text-muted mt-0.5"></p>
+          </div>
+          <button
+            type="button"
+            id="close-drilldown-btn"
+            class="self-start sm:self-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+            <span>إغلاق العرض</span>
+          </button>
+        </div>
+
+        <!-- Subjects Row -->
+        <div class="mt-5">
+          <div class="text-sm font-bold mb-3">1. اختر المادة الدراسية:</div>
+          <div id="subjects-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="mt-6">
+          <div class="text-sm font-bold mb-3">2. صنّف الملفات:</div>
+          <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- Filtered Files Grid -->
+        <div class="mt-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h4 id="drilldown-results-title" class="text-base sm:text-lg font-bold"></h4>
+            <span id="drilldown-results-count" class="text-xs font-bold yd-text-muted"></span>
+          </div>
+          <div id="drilldown-files-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Added Files Section -->
+    <section id="latest-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">أحدث الملفات المضافة</h2>
+          <p class="text-sm sm:text-base yd-text-muted mt-1">آخر الملخصات وسلاسل التمارين ومواضيع البكالوريا المرفوعة للمنصة</p>
+        </div>
+        <span id="total-files-badge" class="text-xs font-bold yd-accent-soft px-3 py-1.5 rounded-xl self-start sm:self-auto"></span>
+      </div>
+
+      <div id="latest-files-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div class="mt-8 text-center">
+        <button
+          type="button"
+          id="toggle-all-files-btn"
+          class="hidden inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-bold yd-surface hover:border-blue-600 dark:hover:border-sky-400 transition-colors cursor-pointer"
+        ></button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <div id="site-footer"></div>
+
+  <script src="./js/shared.js"></script>
+  <script src="./js/home.js"></script>
+</body>
+</html>
