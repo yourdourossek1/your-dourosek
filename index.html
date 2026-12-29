@@ -39,16 +39,58 @@
   <!-- Shared Sticky Navbar -->
   <div id="site-navbar"></div>
 
+  <!-- Important Announcements Ticker Bar -->
+  <div class="yd-ticker-wrap py-2.5 text-xs sm:text-sm font-bold" role="region" aria-label="شريط الإعلانات المهمة">
+    <div class="yd-ticker-track">
+      <div class="flex items-center gap-8 shrink-0">
+        <span>📢 تمديد فترة تأكيد معلومات المترشحين الأحرار والنظاميين لبكالوريا 2027</span>
+        <span>📅 موعد امتحان شهادة البكالوريا التقديري: 15 جوان 2027</span>
+        <span>🆕 إضافة دليل التجنيد العسكري وجدول معدلات القبول 2026</span>
+        <span>💬 انضم إلى مجتمع التلغرام لمتابعة الملخصات والتحديات اليومية</span>
+      </div>
+      <div class="flex items-center gap-8 shrink-0" aria-hidden="true">
+        <span>📢 تمديد فترة تأكيد معلومات المترشحين الأحرار والنظاميين لبكالوريا 2027</span>
+        <span>📅 موعد امتحان شهادة البكالوريا التقديري: 15 جوان 2027</span>
+        <span>🆕 إضافة دليل التجنيد العسكري وجدول معدلات القبول 2026</span>
+        <span>💬 انضم إلى مجتمع التلغرام لمتابعة الملخصات والتحديات اليومية</span>
+      </div>
+    </div>
+  </div>
+
   <main class="flex-1">
-    <!-- Hero Section: Branding, BAC 2027 Live Countdown & Instant Search -->
-    <section class="yd-hero py-10 sm:py-16">
+    <!-- Hero Section: Welcome Message, Platform Stats, BAC 2027 Countdown & Search -->
+    <section class="yd-hero py-10 sm:py-14">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full yd-accent-soft text-xs sm:text-sm font-extrabold mb-4">
+          <span>مرحبا بك في منصة ديور دروسك</span>
+        </div>
+
         <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-3" dir="ltr">
           Your <span class="yd-accent-text">Dourosek</span>
         </h1>
-        <p class="text-base sm:text-xl font-semibold yd-text-secondary max-w-2xl mx-auto mb-8">
-          منصتك الشاملة لملخصات ومواضيع البكالوريا — كل ما تحتاجه للتفوق في دورة 2027 في مكان واحد
+        <p class="text-base sm:text-lg font-semibold yd-text-secondary max-w-2xl mx-auto mb-7">
+          منصتك الشاملة لملخصات ومواضيع البكالوريا — كل ما تحتاجه لدورة 2027 في مكان واحد
         </p>
+
+        <!-- Dynamic Platform Numbers -->
+        <div id="hero-stats-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-w-3xl mx-auto mb-7">
+          <div class="yd-timer-box rounded-2xl py-3 px-2">
+            <div id="stat-files-count" class="text-xl sm:text-2xl font-black tabular-nums yd-accent-text">--</div>
+            <div class="text-[11px] sm:text-xs font-bold yd-text-muted mt-0.5">ملف ومورد</div>
+          </div>
+          <div class="yd-timer-box rounded-2xl py-3 px-2">
+            <div id="stat-streams-count" class="text-xl sm:text-2xl font-black tabular-nums">6</div>
+            <div class="text-[11px] sm:text-xs font-bold yd-text-muted mt-0.5">شعب دراسية</div>
+          </div>
+          <div class="yd-timer-box rounded-2xl py-3 px-2">
+            <div id="stat-subjects-count" class="text-xl sm:text-2xl font-black tabular-nums">18+</div>
+            <div class="text-[11px] sm:text-xs font-bold yd-text-muted mt-0.5">مادة منظمة</div>
+          </div>
+          <div class="yd-timer-box rounded-2xl py-3 px-2">
+            <div id="stat-days-left" class="text-xl sm:text-2xl font-black tabular-nums yd-accent-text">--</div>
+            <div class="text-[11px] sm:text-xs font-bold yd-text-muted mt-0.5">يوماً للبكالوريا</div>
+          </div>
+        </div>
 
         <!-- Live Countdown Timer -->
         <div class="max-w-xl mx-auto mb-8" aria-label="العد التنازلي لبكالوريا 2027">
@@ -128,6 +170,47 @@
         </button>
       </div>
       <div id="search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Streamlined Resource Catalog Grouped by Stream -->
+    <section id="catalog-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold">الموارد حسب شعبتك</h2>
+          <p class="text-sm sm:text-base yd-text-muted mt-1">دروس وملخصات، بكالوريات ومواضيع، خطط وتحديات، وأدوات مساعدة</p>
+        </div>
+        <select id="catalog-stream-select" class="yd-input sm:w-56 !py-2.5 text-sm font-bold cursor-pointer" aria-label="اختر شعبتك">
+          <option value="all">جميع الشعب</option>
+        </select>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+        <button type="button" data-catalog-group="lessons" class="text-right yd-surface yd-card-hover rounded-2xl p-4 sm:p-5 flex flex-col gap-2 cursor-pointer">
+          <span class="text-xs font-bold yd-accent-soft px-2.5 py-1 rounded-lg self-start">دروس وملخصات</span>
+          <span id="cat-count-lessons" class="text-xl font-black tabular-nums">--</span>
+          <span class="text-xs yd-text-muted">ملخصات وسلاسل تمارين</span>
+        </button>
+
+        <button type="button" data-catalog-group="exams" class="text-right yd-surface yd-card-hover rounded-2xl p-4 sm:p-5 flex flex-col gap-2 cursor-pointer">
+          <span class="text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 px-2.5 py-1 rounded-lg self-start">بكالوريات ومواضيع</span>
+          <span id="cat-count-exams" class="text-xl font-black tabular-nums">--</span>
+          <span class="text-xs yd-text-muted">مواضيع وفروض بالحل</span>
+        </button>
+
+        <a href="./plans.html" class="text-right yd-surface yd-card-hover rounded-2xl p-4 sm:p-5 flex flex-col gap-2">
+          <span class="text-xs font-bold bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300 px-2.5 py-1 rounded-lg self-start">خطط وتحديات</span>
+          <span id="cat-count-plans" class="text-xl font-black tabular-nums">--</span>
+          <span class="text-xs yd-text-muted">جداول يومية وتحدي 7 أيام</span>
+        </a>
+
+        <a href="./calculator.html" class="text-right yd-surface yd-card-hover rounded-2xl p-4 sm:p-5 flex flex-col gap-2">
+          <span class="text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 px-2.5 py-1 rounded-lg self-start">أدوات</span>
+          <span class="text-xl font-black tabular-nums">3</span>
+          <span class="text-xs yd-text-muted">الحاسبة، التوجيه، Admin</span>
+        </a>
+      </div>
+
+      <div id="catalog-preview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- All 6 Algerian BAC Streams Grid -->

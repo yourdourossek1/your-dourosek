@@ -269,6 +269,8 @@ function renderSharedLayout(activePage) {
   const navHost = document.getElementById("site-navbar");
   const footerHost = document.getElementById("site-footer");
 
+  document.body.classList.add("has-bottom-nav");
+
   const linkClass = (page) => {
     const isActive = activePage === page;
     return isActive
@@ -290,21 +292,22 @@ function renderSharedLayout(activePage) {
               </div>
               <div class="leading-tight">
                 <div class="font-extrabold text-base sm:text-lg tracking-tight" dir="ltr">Your Dourosek</div>
-                <div class="text-[11px] yd-text-muted hidden sm:block">ملخصات ومواضيع بكالوريا 2027</div>
+                <div class="text-[11px] yd-text-muted hidden sm:block">منصة ديور دروسك — بكالوريا 2027</div>
               </div>
             </a>
 
             <!-- Desktop Navigation -->
             <nav class="hidden lg:flex items-center gap-1" aria-label="التنقل الرئيسي">
               <a href="./index.html" class="${linkClass("home")}">الرئيسية</a>
-              <a href="./index.html#streams-section" class="${linkClass("streams")}">الشعب</a>
-              <a href="./orientation.html" class="${linkClass("orientation")}">التوجيه والجامعة</a>
-              <a href="./plans.html" class="${linkClass("plans")}">الخطط والتحديات</a>
-              <a href="./index.html#news-section" class="${linkClass("news")}">أخبار 2027</a>
+              <a href="./index.html#catalog-section" class="${linkClass("resources")}">مصادر</a>
+              <a href="./index.html#news-section" class="${linkClass("news")}">أخبار</a>
+              <a href="./index.html#stories-section" class="${linkClass("stories")}">تجارب</a>
+              <a href="./orientation.html" class="${linkClass("orientation")}">الجامعة والتوجيه</a>
+              <a href="./plans.html" class="${linkClass("plans")}">خطط وتحديات</a>
               <a href="./calculator.html" class="${linkClass("calculator")}">حاسبة المعدل</a>
             </nav>
 
-            <!-- Theme Toggle & Mobile Menu Button -->
+            <!-- Theme Toggle & More Button (Desktop) -->
             <div class="flex items-center gap-2 shrink-0">
               <button
                 type="button"
@@ -317,48 +320,20 @@ function renderSharedLayout(activePage) {
 
               <button
                 type="button"
-                id="mobile-menu-btn"
-                class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl yd-surface"
-                aria-label="فتح القائمة"
-                aria-expanded="false"
+                data-open-more
+                class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold yd-surface hover:border-blue-600 dark:hover:border-sky-400 transition-colors cursor-pointer"
+                aria-label="المزيد"
               >
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                 </svg>
+                <span>المزيد</span>
               </button>
             </div>
-          </div>
-
-          <!-- Mobile Navigation Drawer -->
-          <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t yd-border">
-            <nav class="flex flex-col gap-1" aria-label="قائمة الجوال">
-              <a href="./index.html" class="${linkClass("home")}">الرئيسية</a>
-              <a href="./index.html#streams-section" class="${linkClass("streams")}">الشعب</a>
-              <a href="./orientation.html" class="${linkClass("orientation")}">التوجيه والجامعة</a>
-              <a href="./plans.html" class="${linkClass("plans")}">الخطط والتحديات</a>
-              <a href="./index.html#news-section" class="${linkClass("news")}">أخبار 2027</a>
-              <a href="./calculator.html" class="${linkClass("calculator")}">حاسبة المعدل</a>
-            </nav>
           </div>
         </div>
       </header>
     `;
-
-    const menuBtn = document.getElementById("mobile-menu-btn");
-    const mobileMenu = document.getElementById("mobile-menu");
-    if (menuBtn && mobileMenu) {
-      menuBtn.addEventListener("click", () => {
-        const willOpen = mobileMenu.classList.contains("hidden");
-        mobileMenu.classList.toggle("hidden", !willOpen);
-        menuBtn.setAttribute("aria-expanded", String(willOpen));
-      });
-      mobileMenu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          mobileMenu.classList.add("hidden");
-          menuBtn.setAttribute("aria-expanded", "false");
-        });
-      });
-    }
   }
 
   if (footerHost) {
@@ -369,13 +344,13 @@ function renderSharedLayout(activePage) {
             <div>
               <div class="font-extrabold text-xl" dir="ltr">Your Dourosek</div>
               <p class="text-sm yd-text-muted mt-1 max-w-md">
-                منصتك الشاملة لملخصات ومواضيع البكالوريا — موارد مجانية منظمة لجميع الشعب الست لدورة 2027 مع التوجيه الجامعي، الخطط والتحديات.
+                منصة ديور دروسك الشاملة لملخصات ومواضيع البكالوريا — موارد مجانية منظمة لجميع الشعب الست لدورة 2027 مع التوجيه الجامعي، الخطط والتحديات.
               </p>
             </div>
 
             <!-- روابط مواقع التواصل الاجتماعي — استبدل الروابط بروابط حساباتك لاحقاً -->
             <div class="flex flex-wrap items-center gap-2.5">
-              <!-- TELEGRAM_URL: تم ربطه بثابت TELEGRAM_COMMUNITY_URL أعلى هذا الملف -->
+              <!-- TELEGRAM_URL: مرتبط بثابت TELEGRAM_COMMUNITY_URL أعلى هذا الملف -->
               <a
                 href="${TELEGRAM_COMMUNITY_URL}"
                 target="_blank"
@@ -416,15 +391,169 @@ function renderSharedLayout(activePage) {
           <div class="mt-8 pt-6 border-t yd-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs yd-text-muted">
             <p>© 2027 <span dir="ltr" class="font-bold">Your Dourosek</span> — جميع الحقوق محفوظة لخدمة تلاميذ البكالوريا بالجزائر.</p>
             <div class="flex flex-wrap items-center justify-center gap-4">
-              <a href="./orientation.html" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">التوجيه والجامعة</a>
+              <a href="./index.html#catalog-section" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">الموارد</a>
+              <a href="./orientation.html" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">الجامعة والتوجيه</a>
               <a href="./plans.html" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">الخطط والتحديات</a>
               <a href="./calculator.html" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">حاسبة المعدل</a>
+              <button type="button" data-open-contact class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors cursor-pointer">اتصل بنا</button>
               <a href="./admin.html" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">إضافة ملف (Admin)</a>
             </div>
           </div>
         </div>
       </footer>
     `;
+  }
+
+  // Inject Fixed Bottom Tab Bar (Mobile-first) + More Drawer + Contact Modal once
+  if (!document.getElementById("yd-bottom-nav")) {
+    const tabActive = (page) => (activePage === page ? "active" : "");
+
+    const shell = document.createElement("div");
+    shell.innerHTML = `
+      <!-- Fixed Bottom Tab Bar (Mobile & Tablet) -->
+      <nav id="yd-bottom-nav" class="yd-bottom-nav lg:hidden" aria-label="التنقل السفلي">
+        <div class="grid grid-cols-5 max-w-lg mx-auto">
+          <a href="./index.html" class="yd-bottom-tab ${tabActive("home")}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+            <span>الرئيسية</span>
+          </a>
+
+          <a href="./index.html#catalog-section" class="yd-bottom-tab ${tabActive("resources")}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
+            <span>مصادر</span>
+          </a>
+
+          <a href="./index.html#news-section" class="yd-bottom-tab ${tabActive("news")}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5M6 7.5h3v3H6v-3Z"/></svg>
+            <span>أخبار</span>
+          </a>
+
+          <a href="./index.html#stories-section" class="yd-bottom-tab ${tabActive("stories")}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg>
+            <span>تجارب</span>
+          </a>
+
+          <button type="button" data-open-more class="yd-bottom-tab" aria-label="فتح قائمة المزيد">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+            <span>المزيد</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Shared Backdrop -->
+      <div id="yd-drawer-backdrop" class="yd-drawer-backdrop"></div>
+
+      <!-- More Drawer Panel -->
+      <aside id="yd-more-drawer" class="yd-drawer-panel p-5" aria-label="قائمة المزيد" aria-hidden="true">
+        <div class="w-12 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4 md:hidden"></div>
+        <div class="flex items-center justify-between mb-4 pb-3 border-b yd-border">
+          <h3 class="text-lg font-extrabold">المزيد من الأقسام</h3>
+          <button type="button" data-close-drawers class="w-8 h-8 rounded-xl yd-surface-alt flex items-center justify-center cursor-pointer" aria-label="إغلاق">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2">
+          <a href="./index.html#catalog-section" data-close-drawers class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors font-bold text-sm">
+            <span>الموارد والدروس (جميع الشعب)</span>
+            <span class="yd-accent-text">←</span>
+          </a>
+          <a href="./orientation.html" class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors font-bold text-sm">
+            <span>الجامعة ودليل التجنيد العسكري</span>
+            <span class="yd-accent-text">←</span>
+          </a>
+          <a href="./plans.html" class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors font-bold text-sm">
+            <span>الخطط والتحديات</span>
+            <span class="yd-accent-text">←</span>
+          </a>
+          <a href="./calculator.html" class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors font-bold text-sm">
+            <span>حاسبة معدل البكالوريا الرسمية</span>
+            <span class="yd-accent-text">←</span>
+          </a>
+          <a href="./admin.html" class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors font-bold text-sm">
+            <span>إضافة ملف جديد (Admin JSON)</span>
+            <span class="yd-accent-text">←</span>
+          </a>
+          <button type="button" data-open-contact class="w-full flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors font-bold text-sm cursor-pointer">
+            <span>اتصل بنا والدعم</span>
+            <span class="yd-accent-text">←</span>
+          </button>
+          <a href="${TELEGRAM_COMMUNITY_URL}" target="_blank" rel="noopener noreferrer" class="mt-2 flex items-center justify-center gap-2 p-3.5 rounded-2xl bg-sky-500 text-white hover:bg-sky-600 transition-colors font-extrabold text-sm shadow-sm">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            <span>انضم لمجتمع Telegram</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Contact Modal Panel (اتصل بنا) -->
+      <aside id="yd-contact-drawer" class="yd-drawer-panel p-5" aria-label="اتصل بنا" aria-hidden="true">
+        <div class="w-12 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4 md:hidden"></div>
+        <div class="flex items-center justify-between mb-4 pb-3 border-b yd-border">
+          <h3 class="text-lg font-extrabold">اتصل بنا — منصة ديور دروسك</h3>
+          <button type="button" data-close-drawers class="w-8 h-8 rounded-xl yd-surface-alt flex items-center justify-center cursor-pointer" aria-label="إغلاق">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <p class="text-sm yd-text-muted leading-relaxed mb-4">
+          لإرسال ملخصات، اقتراح تعديل، أو التواصل مع فريق المنصة:
+        </p>
+
+        <div class="space-y-2.5 text-sm">
+          <a href="${TELEGRAM_COMMUNITY_URL}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-sky-500 text-white font-bold hover:bg-sky-600 transition-colors">
+            <span>قناة ومجموعة Telegram</span>
+            <span dir="ltr">@your_dourosek_bac</span>
+          </a>
+          <!-- CONTACT_EMAIL: ضع بريدك الإلكتروني الحقيقي مكان contact@yourdourosek.dz -->
+          <a href="mailto:contact@yourdourosek.dz" class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt font-bold hover:border-blue-600 dark:hover:border-sky-400 transition-colors">
+            <span>البريد الإلكتروني</span>
+            <span dir="ltr" class="yd-accent-text text-xs">contact@yourdourosek.dz</span>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt font-bold hover:border-blue-600 dark:hover:border-sky-400 transition-colors">
+            <span>Instagram</span>
+            <span class="text-xs yd-text-muted">قريباً / عدّل الرابط</span>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt font-bold hover:border-blue-600 dark:hover:border-sky-400 transition-colors">
+            <span>TikTok</span>
+            <span class="text-xs yd-text-muted">قريباً / عدّل الرابط</span>
+          </a>
+        </div>
+      </aside>
+    `;
+    document.body.appendChild(shell);
+
+    const backdrop = document.getElementById("yd-drawer-backdrop");
+    const moreDrawer = document.getElementById("yd-more-drawer");
+    const contactDrawer = document.getElementById("yd-contact-drawer");
+
+    const closeAll = () => {
+      backdrop.classList.remove("open");
+      moreDrawer.classList.remove("open");
+      contactDrawer.classList.remove("open");
+      moreDrawer.setAttribute("aria-hidden", "true");
+      contactDrawer.setAttribute("aria-hidden", "true");
+    };
+
+    const openDrawer = (el) => {
+      closeAll();
+      backdrop.classList.add("open");
+      el.classList.add("open");
+      el.setAttribute("aria-hidden", "false");
+    };
+
+    backdrop.addEventListener("click", closeAll);
+    document.querySelectorAll("[data-open-more]").forEach((btn) =>
+      btn.addEventListener("click", () => openDrawer(moreDrawer))
+    );
+    document.querySelectorAll("[data-open-contact]").forEach((btn) =>
+      btn.addEventListener("click", () => openDrawer(contactDrawer))
+    );
+    document.querySelectorAll("[data-close-drawers]").forEach((btn) =>
+      btn.addEventListener("click", closeAll)
+    );
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAll();
+    });
   }
 
   document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {

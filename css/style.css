@@ -313,3 +313,161 @@ html.dark .yd-switch-slider {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* =====================================================================
+   BAC-Story Twin Layout: Ticker Bar, Bottom Tab Bar & More Drawer
+   ===================================================================== */
+
+/* Reserve safe space at bottom so fixed tab bar never overlaps footer/content */
+body.has-bottom-nav {
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  body.has-bottom-nav {
+    padding-bottom: 0;
+  }
+}
+
+/* Announcements Ticker Bar (RTL continuous scroll) */
+.yd-ticker-wrap {
+  overflow: hidden;
+  position: relative;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--accent-soft);
+}
+
+.yd-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: ydTickerRTL 32s linear infinite;
+}
+
+.yd-ticker-wrap:hover .yd-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes ydTickerRTL {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+/* Fixed Bottom Tab Bar (Mobile-first app bar) */
+.yd-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.94);
+  border-top: 1px solid var(--border-color);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -4px 20px -8px rgba(15, 23, 42, 0.08);
+}
+
+html.dark .yd-bottom-nav {
+  background-color: rgba(11, 17, 32, 0.95);
+  box-shadow: 0 -4px 24px -8px rgba(0, 0, 0, 0.55);
+}
+
+.yd-bottom-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.55rem 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: color 0.18s ease, transform 0.15s ease;
+  cursor: pointer;
+}
+
+.yd-bottom-tab.active,
+.yd-bottom-tab:hover {
+  color: var(--accent-text);
+}
+
+.yd-bottom-tab.active svg {
+  transform: translateY(-1px);
+}
+
+/* More Drawer & Contact Modal Overlay */
+.yd-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.yd-drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.yd-drawer-panel {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  z-index: 70;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  transform: translateY(100%);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -16px 40px -12px rgba(15, 23, 42, 0.25);
+}
+
+.yd-drawer-panel.open {
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .yd-drawer-panel {
+    left: auto;
+    right: 50%;
+    bottom: 50%;
+    width: min(92vw, 28rem);
+    border-radius: 1.5rem;
+    border: 1px solid var(--border-color);
+    transform: translate(50%, 60%) scale(0.96);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+
+  .yd-drawer-panel.open {
+    transform: translate(50%, 50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Keep toast above bottom navigation bar on mobile */
+.yd-toast {
+  bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .yd-toast {
+    bottom: 1.5rem;
+  }
+}

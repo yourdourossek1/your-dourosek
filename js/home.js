@@ -63,6 +63,9 @@ function startCountdown() {
     hoursEl.textContent = String(hours).padStart(2, "0");
     minutesEl.textContent = String(minutes).padStart(2, "0");
     secondsEl.textContent = String(seconds).padStart(2, "0");
+
+    const heroDaysEl = document.getElementById("stat-days-left");
+    if (heroDaysEl) heroDaysEl.textContent = String(days);
   }
 
   tick();
@@ -84,6 +87,16 @@ async function loadAllFiles() {
       badge.textContent = `${allFiles.length} ملف متاح`;
     }
 
+    const statFilesEl = document.getElementById("stat-files-count");
+    if (statFilesEl) statFilesEl.textContent = String(allFiles.length);
+
+    const uniqueSubjects = new Set(allFiles.map((f) => f.subject).filter(Boolean));
+    const statSubjectsEl = document.getElementById("stat-subjects-count");
+    if (statSubjectsEl && uniqueSubjects.size > 0) {
+      statSubjectsEl.textContent = String(uniqueSubjects.size);
+    }
+
+    setupCatalogSection();
     renderStreamsGrid();
     renderLatestFiles();
   } catch (err) {
@@ -494,4 +507,83 @@ function renderTopStudents() {
       </article>
     `
   ).join("");
+}
+
+/* ---------------------------------------------------------------------
+   Streamlined Resource Catalog Grouped by Stream (الموارد حسب شعبتك)
+   --------------------------------------------------------------------- */
+let catalogStreamFilter = "all";
+let catalogGroupFilter = "lessons";
+let catalogInitialized = false;
+
+function setupCatalogSection() {
+  const selectEl = document.getElementById("catalog-stream-select");
+  if (!selectEl) return;
+
+  if (!catalogInitialized) {
+    selectEl.innerHTML =
+      `<option value="all">جميع الشعب</option>` +
+      BAC_STREAMS.map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
+
+    selectEl.addEventListener("change", () => {
+      catalogStreamFilter = selectEl.value;
+      renderCatalogPreview();
+    });
+
+    document.querySelectorAll("[data-catalog-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        catalogGroupFilter = btn.getAttribute("data-catalog-group");
+        renderCatalogPreview();
+      });
+    });
+
+    catalogInitialized = true;
+  }
+
+  renderCatalogPreview();
+}
+
+function renderCatalogPreview() {
+  const grid = document.getElementById("catalog-preview-grid");
+  if (!grid) return;
+
+  const streamMatches = (f) =>
+    catalogStreamFilter === "all" || f.stream === catalogStreamFilter || f.stream === "all";
+
+  const scoped = allFiles.filter(streamMatches);
+  const lessonsFiles = scoped.filter(
+    (f) => f.category === "ملخصات الدروس" || f.category === "سلاسل تمارين بالحل"
+  );
+  const examsFiles = scoped.filter(
+    (f) => f.category === "مواضيع البكالوريا" || f.category === "فروض واختبارات"
+  );
+  const plansFiles = allFiles.filter((f) => f.category === "خطط وتحديات");
+
+  const lessonsCountEl = document.getElementById("cat-count-lessons");
+  const examsCountEl = document.getElementById("cat-count-exams");
+  const plansCountEl = document.getElementById("cat-count-plans");
+
+  if (lessonsCountEl) lessonsCountEl.textContent = String(lessonsFiles.length);
+  if (examsCountEl) examsCountEl.textContent = String(examsFiles.length);
+  if (plansCountEl) plansCountEl.textContent = String(plansFiles.length);
+
+  document.querySelectorAll("[data-catalog-group]").forEach((btn) => {
+    const active = btn.getAttribute("data-catalog-group") === catalogGroupFilter;
+    btn.classList.toggle("ring-2", active);
+    btn.classList.toggle("ring-blue-600", active);
+    btn.classList.toggle("dark:ring-sky-400", active);
+  });
+
+  const activeList = catalogGroupFilter === "exams" ? examsFiles : lessonsFiles;
+
+  if (activeList.length === 0) {
+    grid.innerHTML = `
+      <div class="col-span-full yd-surface-alt rounded-2xl p-6 text-center text-sm yd-text-muted">
+        لا توجد ملفات مطابقة لهذا التصنيف في الشعبة المختارة حالياً.
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = activeList.slice(0, 6).map(createFileCardHtml).join("");
 }
