@@ -19,7 +19,6 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSharedLayout("home");
   startCountdown();
   renderStreamsGrid();
-  setupSearchHandlers();
   setupDrilldownHandlers();
   renderNewsSection();
   loadSyncedNews();
@@ -341,79 +340,6 @@ function renderLatestFiles() {
       toggleBtn.classList.add("hidden");
     }
   }
-}
-
-/* ---------------------------------------------------------------------
-   Instant Live Search
-   --------------------------------------------------------------------- */
-function setupSearchHandlers() {
-  const input = document.getElementById("live-search-input");
-  const clearBtn = document.getElementById("clear-search-btn");
-  const closeBtn = document.getElementById("close-search-results");
-  const resultsSection = document.getElementById("search-results-section");
-  const resultsGrid = document.getElementById("search-results-grid");
-  const resultsCount = document.getElementById("search-results-count");
-
-  if (!input || !resultsSection || !resultsGrid) return;
-
-  function performSearch(query) {
-    const q = query.trim().toLowerCase();
-    clearBtn?.classList.toggle("hidden", !q);
-
-    if (!q) {
-      resultsSection.classList.add("hidden");
-      return;
-    }
-
-    const matches = allFiles.filter((file) => {
-      const hay = [file.title, file.subject, file.streamLabel, file.stream, file.category, file.year]
-        .join(" ")
-        .toLowerCase();
-      return hay.includes(q);
-    });
-
-    resultsSection.classList.remove("hidden");
-    if (resultsCount) {
-      resultsCount.textContent =
-        matches.length > 0
-          ? matches.length > 36
-            ? `تم العثور على ${matches.length} ملف مطابق لـ "${query.trim()}" (يُعرض أول 36)`
-            : `تم العثور على ${matches.length} ملف مطابق لـ "${query.trim()}"`
-          : `لم يتم العثور على نتائج لـ "${query.trim()}"`;
-    }
-
-    if (matches.length === 0) {
-      resultsGrid.innerHTML = `
-        <div class="col-span-full yd-surface rounded-2xl p-8 text-center">
-          <p class="font-bold mb-1">لا توجد ملفات مطابقة لبحثك</p>
-          <p class="text-sm yd-text-muted">جرب البحث باسم مادة مثل: رياضيات، فيزياء، فلسفة، علوم طبيعية...</p>
-        </div>
-      `;
-    } else {
-      resultsGrid.innerHTML = matches.slice(0, 36).map(createFileCardHtml).join("");
-    }
-  }
-
-  input.addEventListener("input", () => performSearch(input.value));
-
-  clearBtn?.addEventListener("click", () => {
-    input.value = "";
-    performSearch("");
-    input.focus();
-  });
-
-  closeBtn?.addEventListener("click", () => {
-    input.value = "";
-    performSearch("");
-  });
-
-  document.querySelectorAll(".quick-search-tag").forEach((tag) => {
-    tag.addEventListener("click", () => {
-      input.value = tag.textContent.trim();
-      performSearch(input.value);
-      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  });
 }
 
 /* ---------------------------------------------------------------------
