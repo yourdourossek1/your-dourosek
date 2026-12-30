@@ -2,7 +2,7 @@
    Your Dourosek — "الخباش" (Al-Khabach) AI Tutor Chat Controller
    ===================================================================== */
 
-const KH_API_URL = "https://elkhabach-apo.zakariabs2009-ddd.workers.dev";
+const KH_API_URL = "https://elkhabach-api.zakariabs2009-ddd.workers.dev";
 const KH_HISTORY_KEY = "yd_elkhabach_history_v1";
 const KH_SUBJECT_KEY = "yd_elkhabach_subject_v1";
 
