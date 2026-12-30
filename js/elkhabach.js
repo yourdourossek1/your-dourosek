@@ -511,20 +511,23 @@ async function khSendMessage() {
 
     clearTimeout(timeoutId);
 
+    const rawText = await res.text();
     let data = null;
     try {
-      data = await res.json();
+      data = rawText ? JSON.parse(rawText) : null;
     } catch {
       data = null;
     }
 
     if (!res.ok) {
-      throw new Error(data?.error || `HTTP ${res.status}`);
+      const statusInfo = `HTTP ${res.status}${res.statusText ? " " + res.statusText : ""}`;
+      const bodyDetail = data?.error || data?.message || rawText.trim() || "(empty response body)";
+      throw new Error(`${statusInfo} — ${bodyDetail}`);
     }
 
     const reply = data?.reply;
     if (!reply || typeof reply !== "string") {
-      throw new Error("Empty reply from server");
+      throw new Error(`Invalid response (HTTP ${res.status}): ${rawText.trim() || "(empty reply)"}`);
     }
 
     khState.messages.push({
@@ -534,12 +537,14 @@ async function khSendMessage() {
   } catch (err) {
     clearTimeout(timeoutId);
     const isTimeout = err?.name === "AbortError";
+    const errDetail = isTimeout
+      ? `Timeout (AbortError): ${err?.message || "request exceeded 45s"}`
+      : `${err?.name ? err.name + ": " : ""}${err?.message || String(err)}`;
+    console.error("[Al-Khabach API Error]", err);
     khState.messages.push({
       role: "assistant",
       isError: true,
-      text: isTimeout
-        ? "استغرق الرد وقتاً أطول من المعتاد. يرجى المحاولة مرة أخرى أو إرفاق صورة أصغر حجماً."
-        : "عذراً، تعذر الاتصال بالخباش حالياً. تأكد من اتصالك بالإنترنت وحاول مرة أخرى بعد قليل.",
+      text: `**تفاصيل الخطأ (وضع التصحيح):**\n\n\`\`\`\n${errDetail}\n\`\`\`\n\n*الرابط:* \`${KH_API_URL}\``,
     });
   } finally {
     khState.isLoading = false;
