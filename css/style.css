@@ -569,14 +569,15 @@ html.dark .yd-ai-fab {
   font-weight: 800;
 }
 
-.kh-prose .katex {
-  direction: ltr;
-  unicode-bidi: isolate;
+.katex {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
   font-size: 1.04em;
 }
 
-.kh-prose .katex-display {
-  direction: ltr;
+.katex-display {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.45rem 0.25rem;
