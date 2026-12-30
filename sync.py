@@ -46,7 +46,7 @@ DATA_FILE = Path(__file__).resolve().parent / "data.json"
 NEWS_FILE = Path(__file__).resolve().parent / "news.json"
 STATE_FILE = Path(__file__).resolve().parent / ".sync_state.json"
 
-USER_AGENT = "Mozilla/5.0 (compatible; YourDourosekSync/1.0; +https://github.com/Zakiazer/your-dourosek)"
+USER_AGENT = "Mozilla/5.0 (compatible; YourDourosekSync/1.0; +https://github.com/yourdourossek1/your-dourosek)"
 
 # Sections to include from sitemap.xml
 INCLUDED_PREFIXES = (
