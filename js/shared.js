@@ -300,6 +300,10 @@ function renderSharedLayout(activePage) {
             <nav class="hidden lg:flex items-center gap-1" aria-label="التنقل الرئيسي">
               <a href="./index.html" class="${linkClass("home")}">الرئيسية</a>
               <a href="./index.html#catalog-section" class="${linkClass("resources")}">مصادر</a>
+              <a href="./elkhabach.html" class="${activePage === "elkhabach" ? "px-3 py-2 rounded-lg text-sm font-extrabold whitespace-nowrap yd-accent-bg inline-flex items-center gap-1.5 shadow-sm" : "px-3 py-2 rounded-lg text-sm font-bold whitespace-nowrap yd-accent-soft inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity"}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"/></svg>
+                <span>الخباش</span>
+              </a>
               <button type="button" data-open-bookmarks class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap yd-text-secondary hover:text-blue-700 dark:hover:text-sky-300 transition-colors inline-flex items-center gap-1.5 cursor-pointer">
                 <span>محفوظاتي</span>
                 <span data-bookmark-count class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold yd-accent-bg leading-none">0</span>
@@ -415,7 +419,7 @@ function renderSharedLayout(activePage) {
     shell.innerHTML = `
       <!-- Fixed Bottom Tab Bar (Mobile & Tablet) -->
       <nav id="yd-bottom-nav" class="yd-bottom-nav lg:hidden" aria-label="التنقل السفلي">
-        <div class="grid grid-cols-5 max-w-lg mx-auto">
+        <div class="grid grid-cols-5 max-w-lg mx-auto items-end">
           <a href="./index.html" class="yd-bottom-tab ${tabActive("home")}">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
             <span>الرئيسية</span>
@@ -426,6 +430,13 @@ function renderSharedLayout(activePage) {
             <span>مصادر</span>
           </a>
 
+          <a href="./elkhabach.html" class="yd-bottom-tab-ai ${tabActive("elkhabach")}" aria-label="الخباش — المساعد الذكي">
+            <span class="yd-ai-fab">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"/></svg>
+            </span>
+            <span>الخباش</span>
+          </a>
+
           <button type="button" data-open-bookmarks class="yd-bottom-tab relative" aria-label="محفوظاتي">
             <span class="relative inline-flex">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"/></svg>
@@ -433,11 +444,6 @@ function renderSharedLayout(activePage) {
             </span>
             <span>محفوظاتي</span>
           </button>
-
-          <a href="./index.html#stories-section" class="yd-bottom-tab ${tabActive("stories")}">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg>
-            <span>تجارب</span>
-          </a>
 
           <button type="button" data-open-more class="yd-bottom-tab" aria-label="فتح قائمة المزيد">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
@@ -460,8 +466,19 @@ function renderSharedLayout(activePage) {
         </div>
 
         <div class="grid grid-cols-1 gap-2">
+          <a href="./elkhabach.html" class="flex items-center justify-between p-3.5 rounded-2xl yd-accent-soft font-extrabold text-sm hover:opacity-90 transition-opacity">
+            <span class="inline-flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/></svg>
+              <span>الخباش — المساعد الذكي للبكالوريا</span>
+            </span>
+            <span>←</span>
+          </a>
           <a href="./index.html#catalog-section" data-close-drawers class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors font-bold text-sm">
             <span>الموارد والدروس (جميع الشعب)</span>
+            <span class="yd-accent-text">←</span>
+          </a>
+          <a href="./index.html#stories-section" data-close-drawers class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors font-bold text-sm">
+            <span>تجارب وقصص الناجحين</span>
             <span class="yd-accent-text">←</span>
           </a>
           <a href="./orientation.html" class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors font-bold text-sm">
