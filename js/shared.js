@@ -476,10 +476,6 @@ function renderSharedLayout(activePage) {
             <span>حاسبة معدل البكالوريا الرسمية</span>
             <span class="yd-accent-text">←</span>
           </a>
-          <a href="./admin.html" class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors font-bold text-sm">
-            <span>إضافة ملف جديد (Admin JSON)</span>
-            <span class="yd-accent-text">←</span>
-          </a>
           <button type="button" data-open-contact class="w-full flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors font-bold text-sm cursor-pointer">
             <span>اتصل بنا والدعم</span>
             <span class="yd-accent-text">←</span>

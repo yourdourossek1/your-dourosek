@@ -107,35 +107,8 @@
         </div>
       </div>
 
-      <!-- 10-Second Animated Countdown Area -->
-      <div id="countdown-panel" class="yd-surface-alt rounded-2xl p-6 sm:p-8 text-center">
-        <div class="relative w-28 h-28 mx-auto mb-4">
-          <svg class="w-28 h-28" viewBox="0 0 100 100">
-            <circle class="yd-ring-track" cx="50" cy="50" r="42" stroke-width="8" fill="none"></circle>
-            <circle
-              id="countdown-ring"
-              class="yd-ring-progress"
-              cx="50"
-              cy="50"
-              r="42"
-              stroke-width="8"
-              stroke-linecap="round"
-              fill="none"
-              stroke-dasharray="263.89"
-              stroke-dashoffset="0"
-            ></circle>
-          </svg>
-          <div class="absolute inset-0 flex flex-col items-center justify-center">
-            <span id="download-timer-text" class="text-3xl font-black tabular-nums yd-accent-text">10</span>
-            <span class="text-[10px] font-bold yd-text-muted">ثانية</span>
-          </div>
-        </div>
-        <p class="text-base font-extrabold mb-1">جاري تجهيز رابط التحميل...</p>
-        <p class="text-xs sm:text-sm yd-text-muted">يرجى الانتظار قليلاً، سيظهر زر التحميل المباشر تلقائياً بعد انتهاء العداد.</p>
-      </div>
-
-      <!-- Final Download Action (Revealed after countdown) -->
-      <div id="ready-panel" class="hidden text-center py-4 yd-fade-in">
+      <!-- Final Download Action (Shown immediately) -->
+      <div id="ready-panel" class="text-center py-4 yd-fade-in">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 text-xs font-bold mb-4">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
@@ -173,9 +146,6 @@
 
   <script src="./js/shared.js"></script>
   <script>
-    const DOWNLOAD_WAIT_SECONDS = 10;
-    const RING_CIRCUMFERENCE = 2 * Math.PI * 42; // 263.89
-
     document.addEventListener("DOMContentLoaded", () => {
       renderSharedLayout("");
       initDownloadPage();
@@ -221,41 +191,10 @@
 
         loadingEl.classList.add("hidden");
         cardEl.classList.remove("hidden");
-
-        startDownloadCountdown();
       } catch (err) {
         loadingEl.classList.add("hidden");
         errorEl.classList.remove("hidden");
       }
-    }
-
-    function startDownloadCountdown() {
-      const timerText = document.getElementById("download-timer-text");
-      const ring = document.getElementById("countdown-ring");
-      const countdownPanel = document.getElementById("countdown-panel");
-      const readyPanel = document.getElementById("ready-panel");
-
-      let remaining = DOWNLOAD_WAIT_SECONDS;
-      timerText.textContent = String(remaining);
-      ring.style.strokeDasharray = String(RING_CIRCUMFERENCE);
-      ring.style.strokeDashoffset = "0";
-
-      const interval = setInterval(() => {
-        remaining -= 1;
-        const progress = (DOWNLOAD_WAIT_SECONDS - Math.max(remaining, 0)) / DOWNLOAD_WAIT_SECONDS;
-        ring.style.strokeDashoffset = String(progress * RING_CIRCUMFERENCE);
-
-        if (remaining > 0) {
-          timerText.textContent = String(remaining);
-        } else {
-          timerText.textContent = "0";
-          clearInterval(interval);
-          setTimeout(() => {
-            countdownPanel.classList.add("hidden");
-            readyPanel.classList.remove("hidden");
-          }, 300);
-        }
-      }, 1000);
     }
   </script>
 </body>
