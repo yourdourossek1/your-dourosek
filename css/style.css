@@ -471,3 +471,164 @@ html.dark .yd-bottom-nav {
     bottom: 1.5rem;
   }
 }
+
+/* =====================================================================
+   Modern 2-Column Section Cards & Custom Stream Selector
+   Strictly adapts to existing Light (#FFFFFF/#F8FAFC) & Dark Blue theme
+   ===================================================================== */
+
+.yd-stream-trigger {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.yd-stream-trigger:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.yd-stream-trigger:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.yd-section-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.65rem;
+  min-height: 7.25rem;
+  padding: 1.15rem 0.9rem;
+  border-radius: 1.15rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.yd-section-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.yd-section-card:active {
+  transform: translateY(0);
+}
+
+.yd-section-card.is-active {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.yd-section-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  color: var(--accent-text);
+  transition: transform 0.2s ease;
+}
+
+.yd-section-card:hover .yd-section-icon {
+  transform: scale(1.06);
+}
+
+.yd-section-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+@media (min-width: 640px) {
+  .yd-section-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: right;
+    min-height: 5.5rem;
+    padding: 1.1rem 1.25rem;
+    gap: 0.9rem;
+  }
+
+  .yd-section-title {
+    font-size: 0.95rem;
+  }
+}
+
+.yd-new-badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1.3;
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+html.dark .yd-new-badge {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.yd-stream-option {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 1rem;
+  background-color: var(--bg-surface-alt);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-align: right;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+}
+
+.yd-stream-option:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.yd-stream-option.is-selected {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.yd-cat-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.yd-cat-heading-bar {
+  width: 0.3rem;
+  height: 1.35rem;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}

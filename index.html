@@ -172,45 +172,60 @@
       <div id="search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- Streamlined Resource Catalog Grouped by Stream -->
-    <section id="catalog-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 scroll-mt-20">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+    <!-- Custom Stream Selector + Organized 7-Section 2-Column Card Directory -->
+    <section id="catalog-section" class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12 scroll-mt-20">
+      <!-- Custom Stream Selector Bar (replaces native <select>) -->
+      <div class="yd-surface rounded-2xl p-4 sm:p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">الموارد حسب شعبتك</h2>
-          <p class="text-sm sm:text-base yd-text-muted mt-1">دروس وملخصات، بكالوريات ومواضيع، خطط وتحديات، وأدوات مساعدة</p>
+          <h2 class="text-lg sm:text-xl font-extrabold">اختر شعبتك لتصفية الموارد</h2>
+          <p class="text-xs sm:text-sm yd-text-muted mt-0.5">يتم تحديث جميع الأقسام والملفات المعروضة تلقائياً حسب الشعبة المختارة</p>
         </div>
-        <select id="catalog-stream-select" class="yd-input sm:w-56 !py-2.5 text-sm font-bold cursor-pointer" aria-label="اختر شعبتك">
-          <option value="all">جميع الشعب</option>
-        </select>
+
+        <button
+          type="button"
+          id="stream-selector-trigger"
+          class="yd-stream-trigger rounded-2xl px-4 py-3 flex items-center justify-between gap-3 sm:min-w-[16rem] cursor-pointer"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="yd-stream-modal"
+        >
+          <span class="flex items-center gap-2.5 min-w-0">
+            <span id="stream-trigger-icon" class="w-8 h-8 rounded-xl yd-accent-soft flex items-center justify-center shrink-0"></span>
+            <span class="text-right min-w-0">
+              <span class="block text-[10px] font-bold yd-text-muted leading-none mb-0.5">الشعبة الحالية</span>
+              <span id="stream-trigger-label" class="block text-sm font-extrabold truncate">جميع الشعب</span>
+            </span>
+          </span>
+          <svg class="w-4 h-4 yd-text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </button>
       </div>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
-        <button type="button" data-catalog-group="lessons" class="text-right yd-surface yd-card-hover rounded-2xl p-4 sm:p-5 flex flex-col gap-2 cursor-pointer">
-          <span class="text-xs font-bold yd-accent-soft px-2.5 py-1 rounded-lg self-start">دروس وملخصات</span>
-          <span id="cat-count-lessons" class="text-xl font-black tabular-nums">--</span>
-          <span class="text-xs yd-text-muted">ملخصات وسلاسل تمارين</span>
-        </button>
+      <!-- 7 Organized Sections rendered as 2-column modern rounded card grids -->
+      <div id="sections-directory" class="space-y-8 sm:space-y-10"></div>
 
-        <button type="button" data-catalog-group="exams" class="text-right yd-surface yd-card-hover rounded-2xl p-4 sm:p-5 flex flex-col gap-2 cursor-pointer">
-          <span class="text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 px-2.5 py-1 rounded-lg self-start">بكالوريات ومواضيع</span>
-          <span id="cat-count-exams" class="text-xl font-black tabular-nums">--</span>
-          <span class="text-xs yd-text-muted">مواضيع وفروض بالحل</span>
-        </button>
-
-        <a href="./plans.html" class="text-right yd-surface yd-card-hover rounded-2xl p-4 sm:p-5 flex flex-col gap-2">
-          <span class="text-xs font-bold bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300 px-2.5 py-1 rounded-lg self-start">خطط وتحديات</span>
-          <span id="cat-count-plans" class="text-xl font-black tabular-nums">--</span>
-          <span class="text-xs yd-text-muted">جداول يومية وتحدي 7 أيام</span>
-        </a>
-
-        <a href="./calculator.html" class="text-right yd-surface yd-card-hover rounded-2xl p-4 sm:p-5 flex flex-col gap-2">
-          <span class="text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 px-2.5 py-1 rounded-lg self-start">أدوات</span>
-          <span class="text-xl font-black tabular-nums">3</span>
-          <span class="text-xs yd-text-muted">الحاسبة، التوجيه، Admin</span>
-        </a>
+      <!-- Live Filtered Resource Results Viewer (opens when clicking a resource card) -->
+      <div id="catalog-viewer-section" class="hidden mt-8 yd-surface rounded-3xl p-5 sm:p-6 yd-fade-in scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b yd-border mb-5">
+          <div>
+            <div id="catalog-viewer-subtitle" class="text-xs font-bold yd-accent-text mb-0.5"></div>
+            <h3 id="catalog-viewer-title" class="text-lg sm:text-xl font-extrabold"></h3>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <span id="catalog-viewer-count" class="text-xs font-bold yd-surface-alt px-3 py-1.5 rounded-xl"></span>
+            <button
+              type="button"
+              id="close-catalog-viewer-btn"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors cursor-pointer"
+            >
+              <span>إغلاق</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="catalog-preview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
-
-      <div id="catalog-preview-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- All 6 Algerian BAC Streams Grid -->
@@ -299,66 +314,6 @@
       </div>
     </section>
 
-    <!-- Orientation Hub & Study Plans Showcase -->
-    <section id="hub-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 scroll-mt-20">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">دليل التوجيه والجامعة</h2>
-          <p class="text-sm sm:text-base yd-text-muted mt-1">كل ما يهمك بعد البكالوريا: التجنيد العسكري، تعريف التخصصات، ومعدلات القبول 2026</p>
-        </div>
-        <a href="./orientation.html" class="inline-flex items-center gap-1.5 text-sm font-bold yd-accent-text hover:underline shrink-0">
-          <span>تصفح الدليل الكامل</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <a href="./orientation.html?tab=military" class="yd-surface yd-card-hover rounded-2xl p-6 flex flex-col gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
-          </div>
-          <h3 class="text-lg font-extrabold">دليل التجنيد العسكري</h3>
-          <p class="text-sm yd-text-muted leading-relaxed flex-1">أهم المدارس العسكرية (شرشال، الرويبة، الصحة العسكرية)، شروط القبول، والوثائق المطلوبة للتسجيل.</p>
-          <span class="text-xs font-bold yd-accent-text">استعرض الدليل ←</span>
-        </a>
-
-        <a href="./orientation.html?tab=majors" class="yd-surface yd-card-hover rounded-2xl p-6 flex flex-col gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-700 dark:bg-sky-500/15 dark:text-sky-300 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84"/></svg>
-          </div>
-          <h3 class="text-lg font-extrabold">تعريف التخصصات</h3>
-          <p class="text-sm yd-text-muted leading-relaxed flex-1">شروحات مبسطة لأبرز التخصصات الجامعية والمدارس العليا، سنوات الدراسة، والآفاق المهنية.</p>
-          <span class="text-xs font-bold yd-accent-text">تعرّف على التخصصات ←</span>
-        </a>
-
-        <a href="./orientation.html?tab=thresholds" class="yd-surface yd-card-hover rounded-2xl p-6 flex flex-col gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 flex items-center justify-center">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
-          </div>
-          <h3 class="text-lg font-extrabold">معدلات القبول 2026</h3>
-          <p class="text-sm yd-text-muted leading-relaxed flex-1">جدول تفاعلي قابل للبحث يعرض معدلات القبول الدنيا المرجعية لأهم الكليات والمدارس العليا لدورة 2026.</p>
-          <span class="text-xs font-bold yd-accent-text">ابحث في المعدلات ←</span>
-        </a>
-      </div>
-
-      <!-- Study Plans & Challenges Banner Card -->
-      <div class="yd-surface rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-        <div class="max-w-2xl">
-          <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300 mb-2.5">الخطط والتحديات</span>
-          <h3 class="text-xl sm:text-2xl font-extrabold mb-1.5">نظّم وقتك مع خطط المراجعة وتحدي الأسبوع التفاعلي</h3>
-          <p class="text-sm yd-text-muted leading-relaxed">جداول يومية لأيام الدراسة والعطل، خارطة طريق شهرية حتى جوان 2027، وقائمة تحدي تفاعلية تحفظ تقدمك تلقائياً مع ملفات PDF جاهزة للطباعة.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <a href="./plans.html" class="px-5 py-3 rounded-xl text-sm font-extrabold yd-accent-bg shadow-sm">
-            افتح الخطط والتحديات
-          </a>
-          <a href="./download.html?id=plan-jan-2027" class="px-5 py-3 rounded-xl text-sm font-bold yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors">
-            تحميل برنامج PDF
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- BAC 2027 News Feed Section -->
     <section id="news-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 scroll-mt-20">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
@@ -382,14 +337,14 @@
 
     <!-- Direct Telegram Community Banner -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16">
-      <div class="rounded-3xl p-7 sm:p-10 bg-gradient-to-l from-sky-600 to-blue-700 dark:from-sky-500/20 dark:to-blue-900/40 dark:border dark:border-sky-400/30 text-white dark:text-slate-100 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="yd-surface rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-3">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full yd-accent-soft text-xs font-bold mb-3">
+            <svg class="w-4 h-4 text-sky-500" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
             <span>مجتمع التلغرام الرسمي</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-black mb-2">انضم إلى مجتمع تلاميذ بكالوريا 2027 على Telegram</h2>
-          <p class="text-sm sm:text-base text-white/90 dark:text-slate-300 leading-relaxed">
+          <p class="text-sm sm:text-base yd-text-muted leading-relaxed">
             احصل على الملخصات الجديدة فور رفعها، شارك في تحديات المراجعة اليومية، واطرح أسئلتك مع آلاف التلاميذ في جميع الشعب.
           </p>
         </div>
@@ -398,13 +353,42 @@
           href="https://t.me/your_dourosek_bac"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white text-blue-700 hover:bg-sky-50 font-extrabold text-sm sm:text-base shadow-md shrink-0 transition-transform hover:scale-[1.02]"
+          class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl yd-accent-bg font-extrabold text-sm sm:text-base shadow-sm shrink-0 transition-transform hover:scale-[1.02]"
         >
-          <svg class="w-5 h-5 text-sky-500" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
           <span>انضم الآن مجاناً</span>
         </a>
       </div>
     </section>
+
+    <!-- Custom Stream Selector Modal / Bottom-Sheet -->
+    <div id="yd-stream-backdrop" class="yd-drawer-backdrop"></div>
+    <div id="yd-stream-modal" class="yd-drawer-panel p-5" role="dialog" aria-modal="true" aria-labelledby="stream-modal-title" aria-hidden="true">
+      <div class="w-12 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4 md:hidden"></div>
+      <div class="flex items-center justify-between mb-4 pb-3 border-b yd-border">
+        <div>
+          <h3 id="stream-modal-title" class="text-lg font-extrabold">اختيار الشعبة</h3>
+          <p class="text-xs yd-text-muted mt-0.5">اختر شعبتك لعرض الملفات والموارد المناسبة لها</p>
+        </div>
+        <button type="button" data-close-stream-modal class="w-8 h-8 rounded-xl yd-surface-alt flex items-center justify-center cursor-pointer" aria-label="إغلاق">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="stream-modal-options" class="grid grid-cols-2 gap-2.5"></div>
+    </div>
+
+    <!-- Utility / Smart Tool & About Info Modal -->
+    <div id="yd-info-backdrop" class="yd-drawer-backdrop"></div>
+    <div id="yd-info-modal" class="yd-drawer-panel p-5" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" aria-hidden="true">
+      <div class="w-12 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4 md:hidden"></div>
+      <div class="flex items-center justify-between mb-4 pb-3 border-b yd-border">
+        <h3 id="info-modal-title" class="text-lg font-extrabold"></h3>
+        <button type="button" data-close-info-modal class="w-8 h-8 rounded-xl yd-surface-alt flex items-center justify-center cursor-pointer" aria-label="إغلاق">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="info-modal-body" class="text-sm yd-text-secondary leading-relaxed space-y-4"></div>
+    </div>
   </main>
 
   <!-- Shared Footer -->
@@ -413,5 +397,6 @@
   <script src="./js/shared.js"></script>
   <script src="./js/portal-data.js"></script>
   <script src="./js/home.js"></script>
+  <script src="./js/directory.js"></script>
 </body>
 </html>
