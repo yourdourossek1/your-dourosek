@@ -33,7 +33,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/style.css?v=3" />
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- Shared Sticky Navbar -->
@@ -43,16 +43,16 @@
   <div class="yd-ticker-wrap py-2.5 text-xs sm:text-sm font-bold" role="region" aria-label="شريط الإعلانات المهمة">
     <div class="yd-ticker-track">
       <div class="flex items-center gap-8 shrink-0">
-        <span>📢 تمديد فترة تأكيد معلومات المترشحين الأحرار والنظاميين لبكالوريا 2027</span>
-        <span>📅 موعد امتحان شهادة البكالوريا التقديري: 15 جوان 2027</span>
-        <span>🆕 إضافة دليل التجنيد العسكري وجدول معدلات القبول 2026</span>
-        <span>💬 انضم إلى مجتمع التلغرام لمتابعة الملخصات والتحديات اليومية</span>
+        <span>موعد امتحان شهادة البكالوريا التقديري: 15 جوان 2027</span>
+        <span>أكثر من 2000 ملف وملخص وموضوع بكالوريا جاهز للتحميل</span>
+        <span>استخدم مؤقت بومودورو ومحفوظاتي لتنظيم مراجعتك اليومية</span>
+        <span>انضم إلى مجتمع التلغرام لمتابعة الملخصات والتحديات</span>
       </div>
       <div class="flex items-center gap-8 shrink-0" aria-hidden="true">
-        <span>📢 تمديد فترة تأكيد معلومات المترشحين الأحرار والنظاميين لبكالوريا 2027</span>
-        <span>📅 موعد امتحان شهادة البكالوريا التقديري: 15 جوان 2027</span>
-        <span>🆕 إضافة دليل التجنيد العسكري وجدول معدلات القبول 2026</span>
-        <span>💬 انضم إلى مجتمع التلغرام لمتابعة الملخصات والتحديات اليومية</span>
+        <span>موعد امتحان شهادة البكالوريا التقديري: 15 جوان 2027</span>
+        <span>أكثر من 2000 ملف وملخص وموضوع بكالوريا جاهز للتحميل</span>
+        <span>استخدم مؤقت بومودورو ومحفوظاتي لتنظيم مراجعتك اليومية</span>
+        <span>انضم إلى مجتمع التلغرام لمتابعة الملخصات والتحديات</span>
       </div>
     </div>
   </div>
@@ -172,8 +172,43 @@
       <div id="search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- Custom Stream Selector + Organized 7-Section 2-Column Card Directory -->
+    <!-- Custom Stream Selector + Prominent Instant Search + 2-Column Card Directory -->
     <section id="catalog-section" class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12 scroll-mt-20">
+      <!-- Prominent Instant Search Bar (محرك بحث فوري) -->
+      <div class="yd-surface rounded-2xl p-4 sm:p-5 mb-4">
+        <label for="catalog-search-input" class="block text-sm font-extrabold mb-2.5">محرك البحث الفوري عن الملفات والملخصات</label>
+        <div class="relative">
+          <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none yd-text-muted">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+          </div>
+          <input
+            type="search"
+            id="catalog-search-input"
+            class="yd-input !pr-12 !pl-12 !py-3 !rounded-xl text-sm sm:text-base"
+            placeholder="ابحث فوراً: دوال، فلسفة، باك 2023، فيزياء، تسيير..."
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="catalog-clear-search"
+            class="hidden absolute inset-y-0 left-3 my-auto w-8 h-8 rounded-lg flex items-center justify-center yd-text-muted hover:text-blue-700 dark:hover:text-sky-300 cursor-pointer"
+            aria-label="مسح البحث"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="catalog-instant-results" class="hidden mt-4 pt-4 border-t yd-border">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span id="catalog-instant-count" class="text-xs font-bold yd-accent-text"></span>
+          </div>
+          <div id="catalog-instant-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+      </div>
+
       <!-- Custom Stream Selector Bar (replaces native <select>) -->
       <div class="yd-surface rounded-2xl p-4 sm:p-5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
@@ -314,18 +349,6 @@
       </div>
     </section>
 
-    <!-- BAC 2027 News Feed Section -->
-    <section id="news-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 scroll-mt-20">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">أخبار البكالوريا 2027</h2>
-          <p class="text-sm sm:text-base yd-text-muted mt-1">آخر بيانات وزارة التربية الوطنية، مواعيد التسجيل للأحرار والنظاميين، ورزنامة الامتحانات</p>
-        </div>
-        <div id="news-filter-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-      </div>
-      <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
     <!-- Top Students' Success Stories -->
     <section id="stories-section" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 scroll-mt-20">
       <div class="mb-6">
@@ -394,9 +417,9 @@
   <!-- Shared Footer -->
   <div id="site-footer"></div>
 
-  <script src="./js/shared.js"></script>
-  <script src="./js/portal-data.js"></script>
-  <script src="./js/home.js"></script>
-  <script src="./js/directory.js"></script>
+  <script src="./js/shared.js?v=3"></script>
+  <script src="./js/portal-data.js?v=3"></script>
+  <script src="./js/home.js?v=3"></script>
+  <script src="./js/directory.js?v=3"></script>
 </body>
 </html>

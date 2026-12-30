@@ -274,8 +274,8 @@ function renderSharedLayout(activePage) {
   const linkClass = (page) => {
     const isActive = activePage === page;
     return isActive
-      ? "px-3 py-2 rounded-lg text-sm font-bold yd-accent-soft"
-      : "px-3 py-2 rounded-lg text-sm font-semibold yd-text-secondary hover:text-blue-700 dark:hover:text-sky-300 transition-colors";
+      ? "px-3 py-2 rounded-lg text-sm font-bold whitespace-nowrap yd-accent-soft"
+      : "px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap yd-text-secondary hover:text-blue-700 dark:hover:text-sky-300 transition-colors";
   };
 
   if (navHost) {
@@ -300,7 +300,10 @@ function renderSharedLayout(activePage) {
             <nav class="hidden lg:flex items-center gap-1" aria-label="التنقل الرئيسي">
               <a href="./index.html" class="${linkClass("home")}">الرئيسية</a>
               <a href="./index.html#catalog-section" class="${linkClass("resources")}">مصادر</a>
-              <a href="./index.html#news-section" class="${linkClass("news")}">أخبار</a>
+              <button type="button" data-open-bookmarks class="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap yd-text-secondary hover:text-blue-700 dark:hover:text-sky-300 transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                <span>محفوظاتي</span>
+                <span data-bookmark-count class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold yd-accent-bg leading-none">0</span>
+              </button>
               <a href="./index.html#stories-section" class="${linkClass("stories")}">تجارب</a>
               <a href="./orientation.html" class="${linkClass("orientation")}">الجامعة والتوجيه</a>
               <a href="./plans.html" class="${linkClass("plans")}">خطط وتحديات</a>
@@ -392,7 +395,7 @@ function renderSharedLayout(activePage) {
             <p>© 2027 <span dir="ltr" class="font-bold">Your Dourosek</span> — جميع الحقوق محفوظة لخدمة تلاميذ البكالوريا بالجزائر.</p>
             <div class="flex flex-wrap items-center justify-center gap-4">
               <a href="./index.html#catalog-section" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">الموارد</a>
-              <a href="./orientation.html" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">الجامعة والتوجيه</a>
+              <a href="./orientation.html" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">الجامعة والتوجيه الجامعي</a>
               <a href="./plans.html" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">الخطط والتحديات</a>
               <a href="./calculator.html" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">حاسبة المعدل</a>
               <button type="button" data-open-contact class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors cursor-pointer">اتصل بنا</button>
@@ -404,7 +407,7 @@ function renderSharedLayout(activePage) {
     `;
   }
 
-  // Inject Fixed Bottom Tab Bar (Mobile-first) + More Drawer + Contact Modal once
+  // Inject Fixed Bottom Tab Bar (Mobile-first) + More / Contact / Bookmarks / Share Drawers once
   if (!document.getElementById("yd-bottom-nav")) {
     const tabActive = (page) => (activePage === page ? "active" : "");
 
@@ -423,10 +426,13 @@ function renderSharedLayout(activePage) {
             <span>مصادر</span>
           </a>
 
-          <a href="./index.html#news-section" class="yd-bottom-tab ${tabActive("news")}">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5M6 7.5h3v3H6v-3Z"/></svg>
-            <span>أخبار</span>
-          </a>
+          <button type="button" data-open-bookmarks class="yd-bottom-tab relative" aria-label="محفوظاتي">
+            <span class="relative inline-flex">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"/></svg>
+              <span data-bookmark-count class="hidden absolute -top-1.5 -left-2.5 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-extrabold yd-accent-bg flex items-center justify-center leading-none">0</span>
+            </span>
+            <span>محفوظاتي</span>
+          </button>
 
           <a href="./index.html#stories-section" class="yd-bottom-tab ${tabActive("stories")}">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg>
@@ -459,7 +465,7 @@ function renderSharedLayout(activePage) {
             <span class="yd-accent-text">←</span>
           </a>
           <a href="./orientation.html" class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors font-bold text-sm">
-            <span>الجامعة ودليل التجنيد العسكري</span>
+            <span>الجامعة والتوجيه الجامعي</span>
             <span class="yd-accent-text">←</span>
           </a>
           <a href="./plans.html" class="flex items-center justify-between p-3.5 rounded-2xl yd-surface-alt hover:border-blue-600 dark:hover:border-sky-400 transition-colors font-bold text-sm">
@@ -519,19 +525,69 @@ function renderSharedLayout(activePage) {
           </a>
         </div>
       </aside>
+
+      <!-- Bookmarks Drawer Panel (محفوظاتي) -->
+      <aside id="yd-bookmarks-drawer" class="yd-drawer-panel p-5" aria-label="محفوظاتي" aria-hidden="true">
+        <div class="w-12 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4 md:hidden"></div>
+        <div class="flex items-center justify-between mb-4 pb-3 border-b yd-border">
+          <div>
+            <h3 class="text-lg font-extrabold">محفوظاتي</h3>
+            <p class="text-xs yd-text-muted mt-0.5">الملفات والملخصات المحفوظة على جهازك</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="yd-clear-bookmarks-btn" class="hidden px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300 cursor-pointer">
+              مسح الكل
+            </button>
+            <button type="button" data-close-drawers class="w-8 h-8 rounded-xl yd-surface-alt flex items-center justify-center cursor-pointer" aria-label="إغلاق">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="yd-bookmarks-list" class="space-y-2.5 max-h-[55vh] overflow-y-auto"></div>
+      </aside>
+
+      <!-- Quick Share Fallback Modal (مشاركة سريعة) -->
+      <aside id="yd-share-drawer" class="yd-drawer-panel p-5" aria-label="مشاركة سريعة" aria-hidden="true">
+        <div class="w-12 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4 md:hidden"></div>
+        <div class="flex items-center justify-between mb-4 pb-3 border-b yd-border">
+          <h3 class="text-lg font-extrabold">مشاركة سريعة</h3>
+          <button type="button" data-close-drawers class="w-8 h-8 rounded-xl yd-surface-alt flex items-center justify-center cursor-pointer" aria-label="إغلاق">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <p id="yd-share-title" class="text-sm font-bold mb-4 leading-relaxed"></p>
+        <div class="grid grid-cols-2 gap-2.5 text-sm">
+          <a id="yd-share-tg" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 p-3 rounded-xl bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 font-bold border border-sky-200 dark:border-sky-500/30">
+            <span>Telegram</span>
+          </a>
+          <a id="yd-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 p-3 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 font-bold border border-emerald-200 dark:border-emerald-500/30">
+            <span>WhatsApp</span>
+          </a>
+          <a id="yd-share-fb" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 p-3 rounded-xl bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300 font-bold border border-blue-200 dark:border-blue-500/30">
+            <span>Facebook</span>
+          </a>
+          <button type="button" id="yd-share-copy" class="flex items-center justify-center gap-2 p-3 rounded-xl yd-surface-alt font-bold border yd-border cursor-pointer hover:border-blue-600 dark:hover:border-sky-400">
+            <span>نسخ الرابط</span>
+          </button>
+        </div>
+      </aside>
     `;
     document.body.appendChild(shell);
 
     const backdrop = document.getElementById("yd-drawer-backdrop");
     const moreDrawer = document.getElementById("yd-more-drawer");
     const contactDrawer = document.getElementById("yd-contact-drawer");
+    const bookmarksDrawer = document.getElementById("yd-bookmarks-drawer");
+    const shareDrawer = document.getElementById("yd-share-drawer");
 
     const closeAll = () => {
       backdrop.classList.remove("open");
-      moreDrawer.classList.remove("open");
-      contactDrawer.classList.remove("open");
-      moreDrawer.setAttribute("aria-hidden", "true");
-      contactDrawer.setAttribute("aria-hidden", "true");
+      [moreDrawer, contactDrawer, bookmarksDrawer, shareDrawer].forEach((d) => {
+        if (d) {
+          d.classList.remove("open");
+          d.setAttribute("aria-hidden", "true");
+        }
+      });
     };
 
     const openDrawer = (el) => {
@@ -541,6 +597,32 @@ function renderSharedLayout(activePage) {
       el.setAttribute("aria-hidden", "false");
     };
 
+    window.__ydOpenShareDrawer = (title, url) => {
+      const encodedUrl = encodeURIComponent(url);
+      const encodedText = encodeURIComponent(title);
+      document.getElementById("yd-share-title").textContent = title;
+      document.getElementById("yd-share-tg").href = `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`;
+      document.getElementById("yd-share-wa").href = `https://wa.me/?text=${encodedText}%20${encodedUrl}`;
+      document.getElementById("yd-share-fb").href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+      const copyBtn = document.getElementById("yd-share-copy");
+      copyBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast("تم نسخ الرابط بنجاح");
+        } catch (e) {
+          const temp = document.createElement("textarea");
+          temp.value = url;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          temp.remove();
+          showToast("تم نسخ الرابط بنجاح");
+        }
+        closeAll();
+      };
+      openDrawer(shareDrawer);
+    };
+
     backdrop.addEventListener("click", closeAll);
     document.querySelectorAll("[data-open-more]").forEach((btn) =>
       btn.addEventListener("click", () => openDrawer(moreDrawer))
@@ -548,11 +630,48 @@ function renderSharedLayout(activePage) {
     document.querySelectorAll("[data-open-contact]").forEach((btn) =>
       btn.addEventListener("click", () => openDrawer(contactDrawer))
     );
+    document.querySelectorAll("[data-open-bookmarks]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        renderBookmarksDrawerList();
+        openDrawer(bookmarksDrawer);
+      })
+    );
+    document.getElementById("yd-clear-bookmarks-btn")?.addEventListener("click", () => {
+      saveBookmarks([]);
+      updateBookmarkUIState();
+      renderBookmarksDrawerList();
+      showToast("تم مسح قائمة المحفوظات");
+    });
     document.querySelectorAll("[data-close-drawers]").forEach((btn) =>
       btn.addEventListener("click", closeAll)
     );
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeAll();
+    });
+
+    // Global delegated clicks for Bookmark & Quick Share buttons on any card
+    document.addEventListener("click", (e) => {
+      const bmBtn = e.target.closest("[data-bookmark-toggle]");
+      if (bmBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        try {
+          const payload = JSON.parse(decodeURIComponent(bmBtn.getAttribute("data-bookmark-payload")));
+          const added = toggleBookmark(payload);
+          showToast(added ? "تمت الإضافة إلى محفوظاتي" : "تمت الإزالة من محفوظاتي");
+        } catch (err) {}
+        return;
+      }
+
+      const shBtn = e.target.closest("[data-share-trigger]");
+      if (shBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const title = shBtn.getAttribute("data-share-title") || "Your Dourosek";
+        const rawUrl = shBtn.getAttribute("data-share-url") || window.location.href;
+        const fullUrl = new URL(rawUrl, window.location.href).href;
+        quickShare(title, fullUrl);
+      }
     });
   }
 
@@ -561,6 +680,7 @@ function renderSharedLayout(activePage) {
   });
 
   updateThemeButtons(document.documentElement.classList.contains("dark"));
+  updateBookmarkUIState();
 }
 
 /* ---------------------------------------------------------------------
@@ -607,9 +727,157 @@ async function fetchDatabase() {
   return Array.isArray(data) ? data : [];
 }
 
+const BOOKMARKS_KEY = "yd_bookmarks";
+
+function getBookmarks() {
+  try {
+    const raw = localStorage.getItem(BOOKMARKS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveBookmarks(list) {
+  try {
+    localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+function isBookmarked(id) {
+  return getBookmarks().some((item) => String(item.id) === String(id));
+}
+
+function toggleBookmark(file) {
+  const list = getBookmarks();
+  const idx = list.findIndex((item) => String(item.id) === String(file.id));
+  let added = false;
+  if (idx >= 0) {
+    list.splice(idx, 1);
+  } else {
+    list.unshift({
+      id: file.id,
+      title: file.title,
+      streamLabel: file.streamLabel || file.stream || "",
+      subject: file.subject || "",
+      category: file.category || "",
+      year: file.year || "2027",
+      fileSize: file.fileSize || "PDF",
+    });
+    added = true;
+  }
+  saveBookmarks(list);
+  updateBookmarkUIState();
+  if (document.getElementById("yd-bookmarks-drawer")?.classList.contains("open")) {
+    renderBookmarksDrawerList();
+  }
+  return added;
+}
+
+function updateBookmarkUIState() {
+  const list = getBookmarks();
+  const ids = new Set(list.map((x) => String(x.id)));
+
+  document.querySelectorAll("[data-bookmark-count]").forEach((el) => {
+    el.textContent = String(list.length);
+    el.classList.toggle("hidden", list.length === 0);
+  });
+
+  document.querySelectorAll("[data-bookmark-toggle]").forEach((btn) => {
+    const id = btn.getAttribute("data-bookmark-id");
+    const active = ids.has(String(id));
+    btn.classList.toggle("text-blue-700", active);
+    btn.classList.toggle("dark:text-sky-300", active);
+    btn.classList.toggle("bg-blue-50", active);
+    btn.classList.toggle("dark:bg-sky-500/15", active);
+    btn.classList.toggle("border-blue-200", active);
+    btn.classList.toggle("dark:border-sky-500/30", active);
+    btn.setAttribute("aria-pressed", String(active));
+    btn.setAttribute("title", active ? "إزالة من محفوظاتي" : "حفظ في محفوظاتي");
+    const svg = btn.querySelector("svg");
+    if (svg) svg.setAttribute("fill", active ? "currentColor" : "none");
+  });
+}
+
+function renderBookmarksDrawerList() {
+  const listEl = document.getElementById("yd-bookmarks-list");
+  const clearBtn = document.getElementById("yd-clear-bookmarks-btn");
+  if (!listEl) return;
+
+  const list = getBookmarks();
+  if (clearBtn) clearBtn.classList.toggle("hidden", list.length === 0);
+
+  if (list.length === 0) {
+    listEl.innerHTML = `
+      <div class="yd-surface-alt rounded-2xl p-6 text-center">
+        <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-700/60 flex items-center justify-center mx-auto mb-2.5 yd-text-muted">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"/></svg>
+        </div>
+        <p class="text-sm font-bold mb-1">قائمة المحفوظات فارغة</p>
+        <p class="text-xs yd-text-muted">اضغط على أيقونة الحفظ الموجودة في أي ملف أو ملخص لإضافته هنا.</p>
+      </div>
+    `;
+    return;
+  }
+
+  listEl.innerHTML = list
+    .map((file) => {
+      const safeId = encodeURIComponent(file.id);
+      const payload = encodeURIComponent(JSON.stringify(file));
+      return `
+        <div class="yd-surface-alt rounded-2xl p-3.5 flex items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <a href="./download.html?id=${safeId}" class="block text-sm font-bold leading-snug hover:text-blue-700 dark:hover:text-sky-300 transition-colors mb-1">
+              ${escapeHtml(file.title)}
+            </a>
+            <div class="text-[11px] yd-text-muted">
+              ${escapeHtml(file.streamLabel)} • ${escapeHtml(file.subject)} • ${escapeHtml(file.category)}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-share-trigger data-share-title="${escapeHtml(file.title)}" data-share-url="./download.html?id=${safeId}" class="w-8 h-8 rounded-xl yd-surface flex items-center justify-center yd-text-muted hover:text-blue-700 dark:hover:text-sky-300 cursor-pointer" aria-label="مشاركة" title="مشاركة">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z"/></svg>
+            </button>
+            <button type="button" data-bookmark-toggle data-bookmark-id="${escapeHtml(file.id)}" data-bookmark-payload="${payload}" class="w-8 h-8 rounded-xl yd-surface flex items-center justify-center text-rose-600 dark:text-rose-400 cursor-pointer" aria-label="إزالة من محفوظاتي" title="إزالة">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+async function quickShare(title, url) {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text: title, url });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+  if (typeof window.__ydOpenShareDrawer === "function") {
+    window.__ydOpenShareDrawer(title, url);
+  }
+}
+
 function createFileCardHtml(file) {
   const safeId = encodeURIComponent(file.id);
   const badgeClass = getCategoryBadgeClass(file.category);
+  const saved = isBookmarked(file.id);
+  const compactPayload = encodeURIComponent(
+    JSON.stringify({
+      id: file.id,
+      title: file.title,
+      streamLabel: file.streamLabel || file.stream || "",
+      subject: file.subject || "",
+      category: file.category || "",
+      year: file.year || "2027",
+      fileSize: file.fileSize || "PDF",
+    })
+  );
 
   return `
     <article class="yd-surface yd-card-hover rounded-2xl p-5 flex flex-col h-full yd-fade-in">
@@ -617,7 +885,36 @@ function createFileCardHtml(file) {
         <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold ${badgeClass}">
           ${escapeHtml(file.category)}
         </span>
-        <span class="text-xs font-semibold yd-text-muted shrink-0">دورة ${escapeHtml(file.year)}</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="text-xs font-semibold yd-text-muted">دورة ${escapeHtml(file.year)}</span>
+          <button
+            type="button"
+            data-bookmark-toggle
+            data-bookmark-id="${escapeHtml(file.id)}"
+            data-bookmark-payload="${compactPayload}"
+            aria-pressed="${saved}"
+            aria-label="حفظ في محفوظاتي"
+            title="${saved ? "إزالة من محفوظاتي" : "حفظ في محفوظاتي"}"
+            class="w-7 h-7 rounded-lg border yd-border flex items-center justify-center cursor-pointer transition-colors ${
+              saved
+                ? "text-blue-700 dark:text-sky-300 bg-blue-50 dark:bg-sky-500/15 border-blue-200 dark:border-sky-500/30"
+                : "yd-text-muted hover:text-blue-700 dark:hover:text-sky-300"
+            }"
+          >
+            <svg class="w-3.5 h-3.5" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"/></svg>
+          </button>
+          <button
+            type="button"
+            data-share-trigger
+            data-share-title="${escapeHtml(file.title)}"
+            data-share-url="./download.html?id=${safeId}"
+            aria-label="مشاركة سريعة"
+            title="مشاركة سريعة"
+            class="w-7 h-7 rounded-lg border yd-border flex items-center justify-center yd-text-muted hover:text-blue-700 dark:hover:text-sky-300 cursor-pointer transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z"/></svg>
+          </button>
+        </div>
       </div>
 
       <h3 class="text-base font-bold leading-relaxed mb-3 flex-1">

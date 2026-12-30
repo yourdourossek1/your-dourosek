@@ -42,17 +42,14 @@
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
     <!-- Page Header -->
     <div class="text-center max-w-3xl mx-auto mb-8">
-      <h1 class="text-2xl sm:text-4xl font-black mb-2">دليل التوجيه والجامعة</h1>
+      <h1 class="text-2xl sm:text-4xl font-black mb-2">الجامعة والتوجيه الجامعي</h1>
       <p class="text-sm sm:text-base yd-text-muted">
-        مرجعك العملي لاختيار مستقبلك بعد البكالوريا: دليل التجنيد العسكري، تعريف التخصصات الجامعية، ومعدلات القبول المرجعية لدورة 2026.
+        مرجعك العملي لاختيار تخصصك الجامعي بعد البكالوريا: تعريف التخصصات الجامعية ومعدلات القبول المرجعية لدورة 2026.
       </p>
     </div>
 
     <!-- Main Section Tabs -->
-    <div class="yd-surface rounded-2xl p-2 mb-8 grid grid-cols-1 sm:grid-cols-3 gap-2">
-      <button type="button" data-ori-tab="military" class="yd-tab rounded-xl py-3 px-4 text-sm font-bold cursor-pointer">
-        دليل التجنيد العسكري
-      </button>
+    <div class="yd-surface rounded-2xl p-2 mb-8 grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-xl mx-auto">
       <button type="button" data-ori-tab="majors" class="yd-tab rounded-xl py-3 px-4 text-sm font-bold cursor-pointer">
         تعريف التخصصات
       </button>
@@ -61,45 +58,7 @@
       </button>
     </div>
 
-    <!-- 1. Military Enlistment Guide Panel -->
-    <section id="panel-military" class="hidden space-y-8 yd-fade-in">
-      <div class="yd-surface rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div class="max-w-2xl">
-          <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 mb-2">الجيش الوطني الشعبي</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold mb-1">دليل التجنيد العسكري 2026 / 2027</h2>
-          <p class="text-sm yd-text-muted leading-relaxed">
-            تعرف على أهم الأكاديميات والمدارس العسكرية المفتوحة لحاملي البكالوريا، شروط الترشح، والوثائق الأساسية لتحضير ملفك قبل فتح باب التسجيلات الأولية.
-          </p>
-        </div>
-        <a
-          href="./download.html?id=ori-mil-01"
-          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-extrabold yd-accent-bg shadow-sm shrink-0"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-          <span>تحميل الدليل PDF</span>
-        </a>
-      </div>
-
-      <!-- Military Schools Grid -->
-      <div>
-        <h3 class="text-lg sm:text-xl font-extrabold mb-4">أبرز المدارس والأكاديميات العسكرية</h3>
-        <div id="military-schools-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <!-- Conditions & Documents -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="yd-surface rounded-3xl p-6">
-          <h3 class="text-lg font-extrabold mb-4">شروط القبول الأساسية</h3>
-          <ul id="military-conditions-list" class="space-y-2.5 text-sm yd-text-secondary"></ul>
-        </div>
-        <div class="yd-surface rounded-3xl p-6">
-          <h3 class="text-lg font-extrabold mb-4">الوثائق المطلوبة مبدئياً</h3>
-          <ul id="military-docs-list" class="space-y-2.5 text-sm yd-text-secondary"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Major Definitions & Guides Panel -->
+    <!-- 1. Major Definitions & Guides Panel -->
     <section id="panel-majors" class="hidden space-y-6 yd-fade-in">
       <div class="yd-surface rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div class="max-w-2xl">
@@ -191,10 +150,10 @@
   <!-- Shared Footer -->
   <div id="site-footer"></div>
 
-  <script src="./js/shared.js"></script>
-  <script src="./js/portal-data.js"></script>
+  <script src="./js/shared.js?v=3"></script>
+  <script src="./js/portal-data.js?v=3"></script>
   <script>
-    let activeOriTab = "military";
+    let activeOriTab = "majors";
     let selectedMajorCategory = "الكل";
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -202,7 +161,7 @@
 
       const params = new URLSearchParams(window.location.search);
       const tabParam = params.get("tab");
-      if (tabParam === "majors" || tabParam === "thresholds" || tabParam === "military") {
+      if (tabParam === "majors" || tabParam === "thresholds") {
         activeOriTab = tabParam;
       }
 
@@ -213,7 +172,6 @@
         });
       });
 
-      renderMilitarySection();
       renderMajorsSection();
       setupThresholdsControls();
       renderThresholdsTable();
@@ -227,35 +185,8 @@
         btn.classList.toggle("active", isActive);
       });
 
-      document.getElementById("panel-military").classList.toggle("hidden", activeOriTab !== "military");
       document.getElementById("panel-majors").classList.toggle("hidden", activeOriTab !== "majors");
       document.getElementById("panel-thresholds").classList.toggle("hidden", activeOriTab !== "thresholds");
-    }
-
-    function renderMilitarySection() {
-      const grid = document.getElementById("military-schools-grid");
-      grid.innerHTML = MILITARY_SCHOOLS.map(
-        (s) => `
-          <article class="yd-surface rounded-2xl p-5 flex flex-col gap-2">
-            <h4 class="text-base font-extrabold">${escapeHtml(s.name)}</h4>
-            <div class="text-xs font-bold yd-accent-text">${escapeHtml(s.level)}</div>
-            <p class="text-sm yd-text-muted leading-relaxed">${escapeHtml(s.highlights)}</p>
-            <div class="mt-2 pt-3 border-t yd-border space-y-1 text-xs yd-text-secondary">
-              <div><span class="font-bold">الشعب:</span> ${escapeHtml(s.streams)}</div>
-              <div><span class="font-bold">مدة التكوين:</span> ${escapeHtml(s.duration)}</div>
-            </div>
-          </article>
-        `
-      ).join("");
-
-      const checkIcon = `<svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>`;
-      document.getElementById("military-conditions-list").innerHTML = MILITARY_CONDITIONS.map(
-        (c) => `<li class="flex items-start gap-2">${checkIcon}<span>${escapeHtml(c)}</span></li>`
-      ).join("");
-
-      document.getElementById("military-docs-list").innerHTML = MILITARY_DOCS.map(
-        (d) => `<li class="flex items-start gap-2">${checkIcon}<span>${escapeHtml(d)}</span></li>`
-      ).join("");
     }
 
     function renderMajorsSection() {
@@ -351,7 +282,9 @@
       const grid = document.getElementById("orientation-downloads-grid");
       try {
         const files = await fetchDatabase();
-        const oriFiles = files.filter((f) => f.category === "أدلة وتوجيه جامعي");
+        const oriFiles = files.filter(
+          (f) => f.category === "أدلة وتوجيه جامعي" && !/عسكري|تجنيد/.test(String(f.title || ""))
+        );
         if (oriFiles.length === 0) {
           grid.innerHTML = `<div class="col-span-full yd-surface-alt rounded-2xl p-6 text-center text-sm yd-text-muted">لا توجد أدلة مضافة حالياً في data.json.</div>`;
           return;

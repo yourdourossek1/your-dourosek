@@ -621,3 +621,51 @@ function renderCatalogPreview() {
 
   grid.innerHTML = activeList.slice(0, 6).map(createFileCardHtml).join("");
 }
+
+/* Wire prominent Instant Search bar above stream selector */
+document.addEventListener("DOMContentLoaded", () => {
+  const input = document.getElementById("catalog-search-input");
+  const clearBtn = document.getElementById("catalog-clear-search");
+  const wrap = document.getElementById("catalog-instant-results");
+  const countEl = document.getElementById("catalog-instant-count");
+  const gridEl = document.getElementById("catalog-instant-grid");
+  if (!input || !wrap || !gridEl) return;
+
+  const runInstantSearch = () => {
+    const q = input.value.trim().toLowerCase();
+    clearBtn?.classList.toggle("hidden", !q);
+    if (!q) {
+      wrap.classList.add("hidden");
+      gridEl.innerHTML = "";
+      return;
+    }
+
+    const terms = q.split(/\s+/).filter(Boolean);
+    const matches = allFiles.filter((file) => {
+      const hay = [file.title, file.subject, file.streamLabel, file.stream, file.category, file.year]
+        .join(" ")
+        .toLowerCase();
+      return terms.every((t) => hay.includes(t === "باك" ? "بكالوريا" : t));
+    });
+
+    wrap.classList.remove("hidden");
+    if (countEl) {
+      countEl.textContent = matches.length > 0
+        ? matches.length > 24
+          ? `تم العثور على ${matches.length} ملف (يُعرض أول 24)`
+          : `تم العثور على ${matches.length} ملف مطابق`
+        : "لا توجد ملفات مطابقة لهذا البحث";
+    }
+
+    gridEl.innerHTML = matches.length > 0
+      ? matches.slice(0, 24).map(createFileCardHtml).join("")
+      : `<div class="col-span-full text-center text-sm yd-text-muted py-4">جرّب كلمات أخرى مثل: دوال، فلسفة، فيزياء، باك 2023.</div>`;
+  };
+
+  input.addEventListener("input", runInstantSearch);
+  clearBtn?.addEventListener("click", () => {
+    input.value = "";
+    runInstantSearch();
+    input.focus();
+  });
+});
