@@ -824,7 +824,7 @@ function renderBookmarksDrawerList() {
       return `
         <div class="yd-surface-alt rounded-2xl p-3.5 flex items-start justify-between gap-3">
           <div class="min-w-0 flex-1">
-            <a href="./download.html?id=${safeId}" class="block text-sm font-bold leading-snug hover:text-blue-700 dark:hover:text-sky-300 transition-colors mb-1">
+            <a href="./viewer.html?id=${safeId}" class="block text-sm font-bold leading-snug hover:text-blue-700 dark:hover:text-sky-300 transition-colors mb-1">
               ${escapeHtml(file.title)}
             </a>
             <div class="text-[11px] yd-text-muted">
@@ -832,7 +832,7 @@ function renderBookmarksDrawerList() {
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-share-trigger data-share-title="${escapeHtml(file.title)}" data-share-url="./download.html?id=${safeId}" class="w-8 h-8 rounded-xl yd-surface flex items-center justify-center yd-text-muted hover:text-blue-700 dark:hover:text-sky-300 cursor-pointer" aria-label="مشاركة" title="مشاركة">
+            <button type="button" data-share-trigger data-share-title="${escapeHtml(file.title)}" data-share-url="./viewer.html?id=${safeId}" class="w-8 h-8 rounded-xl yd-surface flex items-center justify-center yd-text-muted hover:text-blue-700 dark:hover:text-sky-300 cursor-pointer" aria-label="مشاركة" title="مشاركة">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z"/></svg>
             </button>
             <button type="button" data-bookmark-toggle data-bookmark-id="${escapeHtml(file.id)}" data-bookmark-payload="${payload}" class="w-8 h-8 rounded-xl yd-surface flex items-center justify-center text-rose-600 dark:text-rose-400 cursor-pointer" aria-label="إزالة من محفوظاتي" title="إزالة">
@@ -861,6 +861,8 @@ async function quickShare(title, url) {
 
 function createFileCardHtml(file) {
   const safeId = encodeURIComponent(file.id);
+  const viewerUrl = `./viewer.html?id=${safeId}`;
+  const directDownloadUrl = file.downloadUrl || `./download.html?id=${safeId}`;
   const badgeClass = getCategoryBadgeClass(file.category);
   const saved = isBookmarked(file.id);
   const compactPayload = encodeURIComponent(
@@ -876,7 +878,10 @@ function createFileCardHtml(file) {
   );
 
   return `
-    <article class="yd-surface yd-card-hover rounded-2xl p-5 flex flex-col h-full yd-fade-in">
+    <article
+      class="yd-surface yd-card-hover rounded-2xl p-5 flex flex-col h-full yd-fade-in cursor-pointer"
+      onclick="if(!event.target.closest('a,button')) window.location.href='${viewerUrl}'"
+    >
       <div class="flex items-start justify-between gap-2 mb-3">
         <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold ${badgeClass}">
           ${escapeHtml(file.category)}
@@ -903,7 +908,7 @@ function createFileCardHtml(file) {
             type="button"
             data-share-trigger
             data-share-title="${escapeHtml(file.title)}"
-            data-share-url="./download.html?id=${safeId}"
+            data-share-url="${viewerUrl}"
             aria-label="مشاركة سريعة"
             title="مشاركة سريعة"
             class="w-7 h-7 rounded-lg border yd-border flex items-center justify-center yd-text-muted hover:text-blue-700 dark:hover:text-sky-300 cursor-pointer transition-colors"
@@ -914,7 +919,9 @@ function createFileCardHtml(file) {
       </div>
 
       <h3 class="text-base font-bold leading-relaxed mb-3 flex-1">
-        ${escapeHtml(file.title)}
+        <a href="${viewerUrl}" class="hover:text-blue-700 dark:hover:text-sky-300 transition-colors">
+          ${escapeHtml(file.title)}
+        </a>
       </h3>
 
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs yd-text-muted mb-4">
@@ -928,14 +935,22 @@ function createFileCardHtml(file) {
         </span>
       </div>
 
-      <div class="pt-3.5 border-t yd-border flex items-center justify-between gap-3">
-        <span class="text-xs font-semibold yd-text-muted" dir="ltr">${escapeHtml(file.fileSize || "PDF")}</span>
+      <div class="pt-3.5 border-t yd-border flex items-center justify-between gap-2">
         <a
-          href="./download.html?id=${safeId}"
+          href="${viewerUrl}"
+          class="inline-flex items-center gap-1 text-xs font-bold yd-accent-text hover:underline"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+          <span>معاينة</span>
+        </a>
+        <a
+          href="${escapeHtml(directDownloadUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold yd-accent-bg shadow-sm transition-colors"
         >
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-          <span>تحميل الملف</span>
+          <span>تحميل</span>
         </a>
       </div>
     </article>

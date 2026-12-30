@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عارض الملفات — Your Dourosek</title>
+  <meta name="description" content="معاينة ملفات وملخصات ومواضيع البكالوريا مباشرة داخل منصة Your Dourosek." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="shortcut icon" href="./favicon.svg" />
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    if (localStorage.getItem("yd_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  </script>
+
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Cairo", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css?v=3" />
+
+  <style>
+    html, body {
+      height: 100%;
+    }
+    .yd-viewer-shell {
+      height: 100vh;
+      height: 100dvh;
+    }
+    .yd-pdf-canvas-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    html.dark .yd-pdf-canvas-card {
+      border-color: #334155;
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.65);
+    }
+    .yd-page-pill {
+      position: fixed;
+      bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      background-color: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+    }
+    html.dark .yd-page-pill {
+      background-color: rgba(30, 41, 59, 0.92);
+      border-color: rgba(56, 189, 248, 0.3);
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body class="overflow-hidden">
+  <div class="yd-viewer-shell flex flex-col">
+    <!-- Top Viewer Bar -->
+    <header class="yd-navbar shrink-0 z-40">
+      <div class="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2 sm:gap-3">
+        <!-- Close / Back + File Title -->
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+          <button
+            type="button"
+            id="viewer-back-btn"
+            class="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 h-10 rounded-xl yd-surface hover:border-blue-600 dark:hover:border-sky-400 text-xs sm:text-sm font-bold shrink-0 cursor-pointer transition-colors"
+            aria-label="رجوع"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+            <span class="hidden sm:inline">إغلاق</span>
+          </button>
+
+          <div class="min-w-0 flex-1 leading-tight">
+            <h1 id="viewer-title" class="text-sm sm:text-base font-extrabold truncate">جاري تحميل الملف...</h1>
+            <p id="viewer-subtitle" class="text-[11px] yd-text-muted truncate mt-0.5"></p>
+          </div>
+        </div>
+
+        <!-- Actions: Bookmark, Theme, Direct Download -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            id="viewer-bookmark-btn"
+            class="hidden w-10 h-10 rounded-xl yd-surface border yd-border items-center justify-center yd-text-muted hover:text-blue-700 dark:hover:text-sky-300 cursor-pointer transition-colors"
+            aria-label="حفظ في محفوظاتي"
+            title="حفظ في محفوظاتي"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"/>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            data-theme-toggle
+            class="inline-flex items-center justify-center w-10 h-10 rounded-xl yd-surface hover:border-blue-600 dark:hover:border-sky-400 cursor-pointer transition-colors"
+            aria-label="تبديل المظهر"
+          >
+            <span data-theme-icon></span>
+          </button>
+
+          <a
+            id="viewer-download-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 sm:px-4 h-10 rounded-xl text-xs sm:text-sm font-extrabold yd-accent-bg shadow-sm shrink-0 transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>تحميل</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Viewer Workspace -->
+    <main id="viewer-main" class="relative flex-1 min-h-0 overflow-hidden bg-slate-100 dark:bg-[#0b1120]">
+      <!-- Loading Overlay -->
+      <div id="viewer-loading" class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 p-6 text-center bg-slate-100 dark:bg-[#0b1120]">
+        <div class="w-10 h-10 border-4 border-slate-300 dark:border-slate-700 border-t-blue-600 dark:border-t-sky-400 rounded-full animate-spin"></div>
+        <p class="text-sm font-bold yd-text-secondary">جاري فتح الملف...</p>
+      </div>
+
+      <!-- Error / Fallback Panel -->
+      <div id="viewer-error" class="hidden absolute inset-0 z-30 flex items-center justify-center p-4 bg-slate-100 dark:bg-[#0b1120]">
+        <div class="yd-surface rounded-3xl p-6 sm:p-8 max-w-md w-full text-center">
+          <div class="w-14 h-14 rounded-2xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+            </svg>
+          </div>
+          <h2 id="viewer-error-title" class="text-lg font-extrabold mb-2">تعذر عرض الملف داخل الصفحة</h2>
+          <p id="viewer-error-desc" class="text-sm yd-text-muted leading-relaxed mb-6">
+            يمكنك تحميل الملف مباشرة أو فتحه في تبويب جديد.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+            <a
+              id="viewer-error-download"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-extrabold yd-accent-bg"
+            >
+              <span>تحميل الملف مباشرة</span>
+            </a>
+            <a
+              href="./index.html"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold yd-surface-alt border yd-border hover:border-blue-600 dark:hover:border-sky-400"
+            >
+              <span>العودة للرئيسية</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Drive Embed Container -->
+      <div id="gdrive-container" class="hidden w-full h-full">
+        <iframe
+          id="gdrive-iframe"
+          class="w-full h-full border-0 bg-white dark:bg-[#0b1120]"
+          allow="autoplay"
+          title="معاينة الملف"
+        ></iframe>
+      </div>
+
+      <!-- PDF.js Scrollable Container -->
+      <div id="pdfjs-container" class="hidden w-full h-full overflow-y-auto px-2 sm:px-6 py-4 pb-20">
+        <div id="pdfjs-pages" class="max-w-4xl mx-auto flex flex-col gap-3 sm:gap-4 items-center"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Page Indicator for PDF.js mode -->
+  <div id="pdf-page-indicator" class="hidden yd-page-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold tabular-nums">
+    الصفحة 1 من 1
+  </div>
+
+  <script src="./js/shared.js?v=4"></script>
+  <script>
+    const PDFJS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    const PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    let currentFile = null;
+    let totalPdfPages = 0;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+        btn.addEventListener("click", toggleTheme);
+      });
+      updateThemeButtons(document.documentElement.classList.contains("dark"));
+
+      document.getElementById("viewer-back-btn").addEventListener("click", () => {
+        if (window.history.length > 1 && document.referrer && document.referrer.startsWith(window.location.origin)) {
+          window.history.back();
+        } else {
+          window.location.href = "./index.html";
+        }
+      });
+
+      initViewer();
+    });
+
+    function extractGoogleDriveId(url) {
+      if (!url || !/drive\.google\.com/i.test(url)) return null;
+      const byPath = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (byPath) return byPath[1];
+      const byQuery = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (byQuery) return byQuery[1];
+      return null;
+    }
+
+    function showError(title, desc, downloadUrl) {
+      document.getElementById("viewer-loading").classList.add("hidden");
+      document.getElementById("viewer-error-title").textContent = title;
+      document.getElementById("viewer-error-desc").textContent = desc;
+      const errDl = document.getElementById("viewer-error-download");
+      if (downloadUrl && downloadUrl !== "#") {
+        errDl.href = downloadUrl;
+        errDl.classList.remove("hidden");
+      } else {
+        errDl.classList.add("hidden");
+      }
+      document.getElementById("viewer-error").classList.remove("hidden");
+    }
+
+    function setupViewerBookmark(file) {
+      const btn = document.getElementById("viewer-bookmark-btn");
+      if (!btn || !file) return;
+      btn.classList.remove("hidden");
+      btn.classList.add("inline-flex");
+
+      const syncState = () => {
+        const saved = isBookmarked(file.id);
+        btn.classList.toggle("text-blue-700", saved);
+        btn.classList.toggle("dark:text-sky-300", saved);
+        btn.classList.toggle("bg-blue-50", saved);
+        btn.classList.toggle("dark:bg-sky-500/15", saved);
+        btn.classList.toggle("border-blue-200", saved);
+        btn.classList.toggle("dark:border-sky-500/30", saved);
+        btn.setAttribute("aria-pressed", String(saved));
+        const svg = btn.querySelector("svg");
+        if (svg) svg.setAttribute("fill", saved ? "currentColor" : "none");
+      };
+
+      btn.addEventListener("click", () => {
+        const added = toggleBookmark(file);
+        syncState();
+        showToast(added ? "تمت الإضافة إلى محفوظاتي" : "تمت الإزالة من محفوظاتي");
+      });
+
+      syncState();
+    }
+
+    async function initViewer() {
+      const params = new URLSearchParams(window.location.search);
+      const fileId = params.get("id");
+      const directParamUrl = params.get("url");
+
+      try {
+        if (fileId) {
+          const files = await fetchDatabase();
+          currentFile = files.find((item) => String(item.id) === String(fileId)) || null;
+          if (!currentFile) {
+            document.getElementById("viewer-title").textContent = "الملف غير موجود";
+            showError("لم يتم العثور على هذا الملف", "قد يكون الرابط غير صحيح أو تم حذف الملف من قاعدة البيانات.", "");
+            return;
+          }
+        } else if (directParamUrl) {
+          currentFile = {
+            id: "direct",
+            title: params.get("title") || "معاينة ملف PDF",
+            streamLabel: "",
+            subject: "",
+            category: "PDF",
+            year: "",
+            downloadUrl: directParamUrl,
+          };
+        } else {
+          document.getElementById("viewer-title").textContent = "لا يوجد ملف محدد";
+          showError("لم يتم تحديد ملف للمعاينة", "اختر أي درس أو موضوع من الصفحة الرئيسية لفتحه هنا.", "");
+          return;
+        }
+
+        const rawUrl = currentFile.downloadUrl || "";
+        const driveId = extractGoogleDriveId(rawUrl);
+        const directDownloadUrl = driveId
+          ? `https://drive.google.com/uc?export=download&id=${driveId}`
+          : rawUrl;
+
+        document.title = `${currentFile.title} — Your Dourosek`;
+        document.getElementById("viewer-title").textContent = currentFile.title;
+        document.getElementById("viewer-title").title = currentFile.title;
+
+        const subParts = [currentFile.streamLabel, currentFile.subject, currentFile.year ? `دورة ${currentFile.year}` : ""].filter(Boolean);
+        document.getElementById("viewer-subtitle").textContent = subParts.join(" • ");
+
+        const dlBtn = document.getElementById("viewer-download-btn");
+        dlBtn.href = directDownloadUrl || "#";
+
+        if (currentFile.id !== "direct") {
+          setupViewerBookmark(currentFile);
+        }
+
+        if (driveId) {
+          renderGoogleDrivePreview(driveId);
+        } else if (rawUrl) {
+          await renderWithPdfJs(rawUrl, directDownloadUrl);
+        } else {
+          showError("الرابط غير متوفر", "لا يوجد رابط تحميل لهذا الملف حالياً.", "");
+        }
+      } catch (err) {
+        showError("تعذر تحميل بيانات الملف", "تأكد من اتصالك بالإنترنت ثم أعد المحاولة.", "");
+      }
+    }
+
+    function renderGoogleDrivePreview(driveId) {
+      const container = document.getElementById("gdrive-container");
+      const iframe = document.getElementById("gdrive-iframe");
+      const loading = document.getElementById("viewer-loading");
+
+      const previewUrl = `https://drive.google.com/file/d/${driveId}/preview`;
+      iframe.addEventListener("load", () => {
+        loading.classList.add("hidden");
+      }, { once: true });
+
+      // Fallback hide spinner after a short delay in case iframe load event is delayed
+      setTimeout(() => loading.classList.add("hidden"), 4000);
+
+      iframe.src = previewUrl;
+      container.classList.remove("hidden");
+    }
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    async function renderWithPdfJs(pdfUrl, directDownloadUrl) {
+      const loading = document.getElementById("viewer-loading");
+      const container = document.getElementById("pdfjs-container");
+      const pagesWrap = document.getElementById("pdfjs-pages");
+      const indicator = document.getElementById("pdf-page-indicator");
+
+      try {
+        if (!window.pdfjsLib) {
+          await loadScript(PDFJS_CDN);
+        }
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+
+        const pdf = await window.pdfjsLib.getDocument({ url: pdfUrl }).promise;
+        totalPdfPages = pdf.numPages;
+
+        loading.classList.add("hidden");
+        container.classList.remove("hidden");
+        indicator.classList.remove("hidden");
+        indicator.textContent = `الصفحة 1 من ${totalPdfPages}`;
+
+        const availableWidth = Math.min(pagesWrap.clientWidth || (window.innerWidth - 24), 900);
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+        const pageElements = [];
+
+        for (let num = 1; num <= totalPdfPages; num++) {
+          const page = await pdf.getPage(num);
+          const unscaledViewport = page.getViewport({ scale: 1 });
+          const scale = availableWidth / unscaledViewport.width;
+          const viewport = page.getViewport({ scale });
+
+          const card = document.createElement("div");
+          card.className = "yd-pdf-canvas-card w-full flex justify-center";
+          card.dataset.pageNumber = String(num);
+
+          const canvas = document.createElement("canvas");
+          const context = canvas.getContext("2d");
+          canvas.width = Math.floor(viewport.width * pixelRatio);
+          canvas.height = Math.floor(viewport.height * pixelRatio);
+          canvas.style.width = "100%";
+          canvas.style.height = "auto";
+          canvas.style.display = "block";
+
+          card.appendChild(canvas);
+          pagesWrap.appendChild(card);
+          pageElements.push(card);
+
+          await page.render({
+            canvasContext: context,
+            viewport,
+            transform: pixelRatio !== 1 ? [pixelRatio, 0, 0, pixelRatio, 0, 0] : null,
+          }).promise;
+        }
+
+        // Update floating page indicator smoothly while scrolling
+        const observer = new IntersectionObserver(
+          (entries) => {
+            let best = null;
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                if (!best || entry.intersectionRatio > best.intersectionRatio) {
+                  best = entry;
+                }
+              }
+            }
+            if (best) {
+              const pageNum = best.target.dataset.pageNumber || "1";
+              indicator.textContent = `الصفحة ${pageNum} من ${totalPdfPages}`;
+            }
+          },
+          { root: container, threshold: [0.15, 0.35, 0.6] }
+        );
+
+        pageElements.forEach((el) => observer.observe(el));
+      } catch (err) {
+        showError(
+          "تعذر عرض ملف PDF مباشرة",
+          "قد يمنع الخادم المستضيف عرض الملف داخل المتصفح (CORS) أو أن الرابط غير صالح. يمكنك تحميله مباشرة أو فتحه في تبويب جديد.",
+          directDownloadUrl
+        );
+      }
+    }
+  </script>
+</body>
+</html>
